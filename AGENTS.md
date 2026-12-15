@@ -2,6 +2,7 @@
 
 - This folder is the repository root for `https://github.com/rinalou/ambar-website`. All development happens locally on `develop`, then is pushed to `origin/develop`.
 - `main` is production. NEVER commit, merge, push or deploy changes to `main` without the user's explicit approval for that release. Existing authorisation to manage GitHub/Netlify does not grant production release approval.
+- `.githooks/pre-push` blocks main pushes by default. Only for an explicitly approved release may `AMBAR_PRODUCTION_APPROVED=1` be set for that single push; never persist it or bypass the hook.
 - Configure Netlify's production branch as `main` and enable a separate branch-deploy preview for `develop`. A push to `develop` must not publish to production.
 - The user has authorised the assistant to manage commits and configure GitHub/Netlify. After completing and checking a requested change here, create a concise commit. Preserve the existing history and unrelated user changes. Never force-push.
 - DNS changes at Hostpoint are reserved for the user. Provide the exact hosting-supplied records; do not change DNS yourself.
@@ -10,4 +11,5 @@
 - For Figma updates, use only the user's sanitised Ambar-Handover file, not the original design containing private pictures.
 - Avoid including operating-system files, secrets, local credentials or unrelated workspace folders in commits.
 - Keep fonts local and preserve their licence files.
+- GitHub CLI is available at the workspace's `Tools/GitHubCLI/gh`, outside this repository. Authentication is configured using its credential helper; do not print or read stored tokens.
 - In this environment, the available Git binary is `/Users/lorena/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/git/bin/git`. For remote operations, put its `bin` directory first in `PATH` and set `GIT_EXEC_PATH` to the sibling `libexec/git-core` directory. The system `/usr/bin/git` currently requires missing Apple developer tools.

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Production releases require explicit user approval for this individual push.
+while read -r local_ref local_sha remote_ref remote_sha
+do
+  if [ "$remote_ref" = "refs/heads/main" ] && [ "${AMBAR_PRODUCTION_APPROVED:-}" != "1" ]; then
+    echo "Push to main blocked: explicit production release approval is required." >&2
+    exit 1
+  fi
+done
+exit 0
