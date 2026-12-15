@@ -9,7 +9,7 @@ Ein aktives Repository für die Ambar-Projektwebsite: **Code → ambar-website**
 | `main` | Bestehende Coming-soon-Seite | https://ambar-website.netlify.app/ |
 | `develop` | Landingpage aus «Landingpage – Handover», Grundlage für die weitere Website | https://develop--ambar-website.netlify.app/ |
 
-Wir arbeiten lokal auf `develop`. Nach einer Änderung prüft der Assistent den betroffenen Bereich, erstellt einen Commit und pusht auf `develop`. Netlify aktualisiert daraus automatisch die Branch-Vorschau. Beide Adressen sind derzeit privat und mit der Netlify-Anmeldung der Eigentümerin erreichbar.
+Wir arbeiten lokal auf `develop`. Nach einer Änderung prüft der Assistent den betroffenen Bereich, erstellt einen Commit und pusht auf `develop`. Netlify aktualisiert daraus automatisch die Branch-Vorschau. Beide Netlify-Adressen sind seit der ausdrücklichen Freigabe am 15. Dezember 2026 öffentlich und ohne Anmeldung erreichbar.
 
 **`main` wird nur nach ausdrücklicher Zustimmung für den jeweiligen Release aktualisiert.** Der lokale Pre-Push-Hook blockiert main standardmässig. Der Produktionsbranch und sein bestehender Coming-soon-Stand werden bei der Zusammenführung nicht verändert.
 
@@ -37,4 +37,4 @@ Für jede Durchsicht durch den Assistenten **`?review=1`** an die Seitenadresse 
 
 Statisches HTML/CSS/JavaScript, lokale Schriften und Bildressourcen. Netlify verwendet `netlify.toml`, keinen Build-Befehl und das Veröffentlichungsverzeichnis `.`. `.netlify` und lokale Zugangsdaten werden nicht versioniert.
 
-DNS bei Hostpoint und der öffentliche Launch werden später umgesetzt, sobald die Eigentümerin sie freigibt. Keine DNS-Änderung ist Teil dieser Zusammenführung. Details: NETLIFY.md.
+Die Eigentümerin hat die DNS-Einträge bei Hostpoint nach eigener Angabe ergänzt und den öffentlichen Zugriff freigegeben. Netlify wartet noch auf die DNS-Verbindung für ambar.ch; das HTTPS-Zertifikat soll danach automatisch ausgestellt werden. Der Assistent verändert keine DNS-Einträge und aktualisiert main weiterhin nur nach gesonderter Release-Freigabe. Details: NETLIFY.md.
