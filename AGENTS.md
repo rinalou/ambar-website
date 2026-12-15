@@ -1,6 +1,8 @@
 # Working on ambar-website
 
-- This folder is the repository root for `https://github.com/rinalou/ambar-website` and tracks `origin/main`.
+- This folder is the repository root for `https://github.com/rinalou/ambar-website`. All development happens locally on `develop`, then is pushed to `origin/develop`.
+- `main` is production. NEVER commit, merge, push or deploy changes to `main` without the user's explicit approval for that release. Existing authorisation to manage GitHub/Netlify does not grant production release approval.
+- Configure Netlify's production branch as `main` and enable a separate branch-deploy preview for `develop`. A push to `develop` must not publish to production.
 - The user has authorised the assistant to manage commits and configure GitHub/Netlify. After completing and checking a requested change here, create a concise commit. Preserve the existing history and unrelated user changes. Never force-push.
 - DNS changes at Hostpoint are reserved for the user. Provide the exact hosting-supplied records; do not change DNS yourself.
 - Keep this coming-soon page independent of the full landing page. No framework, dependencies or build step is required; Netlify publishes `.`.
