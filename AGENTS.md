@@ -6,8 +6,10 @@
 - Configure Netlify's production branch as `main` and enable a separate branch-deploy preview for `develop`. A push to `develop` must not publish to production.
 - The user has authorised the assistant to manage commits and configure GitHub/Netlify. After completing and checking a requested change here, create a concise commit. Preserve the existing history and unrelated user changes. Never force-push.
 - DNS changes at Hostpoint are reserved for the user. Provide the exact hosting-supplied records; do not change DNS yourself.
-- Keep this coming-soon page independent of the full landing page. No framework, dependencies or build step is required; Netlify publishes `.`.
-- Never read, preview, copy, stage or upload private photographs without a new explicit instruction permitting that action. This repository currently contains no photographs.
+- This is the single active project folder, `Code/ambar-website`. The branch determines its contents: `main` retains the coming-soon page, while `develop` contains the full landing page and is the basis for the future project website. Leave the other Code folders as snapshots until the user authorises the second cleanup step.
+- No framework, dependencies or build step is required; Netlify publishes `.`.
+- Never read, preview, copy, stage or upload private photographs without a new explicit instruction permitting that action. Public/unmarked imagery from the sanitised Figma handover is allowed. `assets/private/` is ignored except its README. Use the existing data-private-src mapping and placeholder; do not scan this directory.
+- Before any browser preview of the full landing page, use `?review=1` so private resource paths remain inactive. Never open previews containing private photos. The owner performs the actual private-photo crop checks.
 - For Figma updates, use only the user's sanitised Ambar-Handover file, not the original design containing private pictures.
 - Avoid including operating-system files, secrets, local credentials or unrelated workspace folders in commits.
 - Keep fonts local and preserve their licence files.

@@ -9,6 +9,8 @@
 - Branch preview enabled specifically for `develop`: https://develop--ambar-website.netlify.app
 - Base Netlify address: https://ambar-website.netlify.app
 - Build command: none. Publish directory: `.` (netlify.toml).
+- Active local repository: `Code/ambar-website`. Main holds the coming-soon page; develop holds the full landing page from the preserved Handover folder.
+- Full landing-page reviews must use `https://develop--ambar-website.netlify.app/?review=1`; do not load private photo files. Private originals were not migrated or uploaded and are ignored by Git.
 - Access currently private (owner only), as created by Netlify. Do not claim the public launch is complete.
 - `ambar.ch` and `www.ambar.ch` are registered as project domains. DNS at Hostpoint has NOT been changed. HTTPS for these domains is pending DNS. The user explicitly wants DNS and public launch handled later, once ready.
 - Do not upgrade the plan or buy services. Netlify currently indicates the Free plan and a required Netlify badge.

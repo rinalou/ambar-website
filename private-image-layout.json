@@ -1,0 +1,205 @@
+{
+  "schema": "ambar-private-image-handoff",
+  "version": 1,
+  "frameName": "Onepager – vor Launch",
+  "frameSize": {
+    "width": 1440,
+    "height": 5995
+  },
+  "stats": {
+    "markedLayers": 1,
+    "privatePaints": 1,
+    "publicPaints": 28,
+    "missingNames": 0
+  },
+  "notes": [
+    "Nur Bilder innerhalb von Private_-Ebenen sind ersetzt; andere Bilder bleiben erhalten.",
+    "Keine Bilddateien, Bild-Hashes oder Original-Bildmasse ausgelesen. Ausschnittmatrizen sind unverändert aus Figma übernommen.",
+    "Noch keine Prüfung der Ausschnittübertragung nach HTML/CSS. Zuerst mit Testbildern vergleichen.",
+    "Nur diesen bereinigten Frame in eine neue, separate Figma-Datei kopieren. Nicht die Originaldatei weitergeben."
+  ],
+  "images": [
+    {
+      "slot": "private-001",
+      "filename": "AMBAR_Erporbung_191126_IMG_4894_c2026_G1.jpg",
+      "marker": "Private_AMBAR_Erporbung_191126_IMG_4894_c2026_G1.jpg",
+      "layerName": "Private_AMBAR_Erporbung_191126_IMG_4894_c2026_G1.jpg",
+      "geometry": {
+        "width": 412,
+        "height": 414,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            946
+          ],
+          [
+            0,
+            1,
+            2058
+          ]
+        ],
+        "absoluteTransform": [
+          [
+            1,
+            0,
+            370
+          ],
+          [
+            0,
+            1,
+            3607
+          ]
+        ],
+        "rotation": 0,
+        "isMask": false,
+        "clipsContent": false,
+        "cornerRadius": 20
+      },
+      "ancestorFrames": [
+        {
+          "name": "Onepager – vor Launch",
+          "geometry": {
+            "width": 1440,
+            "height": 5995,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                -576
+              ],
+              [
+                0,
+                1,
+                1549
+              ]
+            ],
+            "absoluteTransform": [
+              [
+                1,
+                0,
+                -576
+              ],
+              [
+                0,
+                1,
+                1549
+              ]
+            ],
+            "rotation": 0,
+            "isMask": false,
+            "clipsContent": true,
+            "cornerRadius": 0,
+            "topLeftRadius": 0,
+            "topRightRadius": 0,
+            "bottomLeftRadius": 0,
+            "bottomRightRadius": 0
+          }
+        },
+        {
+          "name": "Group 582",
+          "geometry": {
+            "width": 1277,
+            "height": 1322,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                82
+              ],
+              [
+                0,
+                1,
+                1150
+              ]
+            ],
+            "absoluteTransform": [
+              [
+                1,
+                0,
+                -494
+              ],
+              [
+                0,
+                1,
+                2699
+              ]
+            ],
+            "rotation": 0,
+            "isMask": false,
+            "clipsContent": false
+          }
+        },
+        {
+          "name": "Group 581",
+          "geometry": {
+            "width": 1276,
+            "height": 414,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                82
+              ],
+              [
+                0,
+                1,
+                2058
+              ]
+            ],
+            "absoluteTransform": [
+              [
+                1,
+                0,
+                -494
+              ],
+              [
+                0,
+                1,
+                3607
+              ]
+            ],
+            "rotation": 0,
+            "isMask": false,
+            "clipsContent": false
+          }
+        }
+      ],
+      "paints": [
+        {
+          "property": "fills",
+          "index": 1,
+          "crop": {
+            "type": "IMAGE",
+            "scaleMode": "CROP",
+            "imageTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0.6697393655776978,
+                0.2880776524543762
+              ]
+            ],
+            "rotation": null,
+            "scalingFactor": 0.5,
+            "opacity": 1,
+            "visible": true,
+            "filters": {
+              "exposure": 0,
+              "contrast": 0,
+              "saturation": 0,
+              "temperature": 0,
+              "tint": 0,
+              "highlights": 0,
+              "shadows": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,18 +1,40 @@
-# Ambar · Coming soon
+# Ambar · Website
 
-Kleine statische Platzhalterseite nach dem bereinigten Figma-Frame `4:273`. Die ausführliche Landingpage bleibt separat unter «Landingpage – Handover» erhalten.
+Ein aktives Repository für die Ambar-Projektwebsite: **Code → ambar-website**.
+
+## Branches und Vorschauen
+
+| Branch | Inhalt | Netlify |
+| --- | --- | --- |
+| `main` | Bestehende Coming-soon-Seite | https://ambar-website.netlify.app/ |
+| `develop` | Landingpage aus «Landingpage – Handover», Grundlage für die weitere Website | https://develop--ambar-website.netlify.app/ |
+
+Wir arbeiten lokal auf `develop`. Nach einer Änderung prüft der Assistent den betroffenen Bereich, erstellt einen Commit und pusht auf `develop`. Netlify aktualisiert daraus automatisch die Branch-Vorschau. Beide Adressen sind derzeit privat und mit der Netlify-Anmeldung der Eigentümerin erreichbar.
+
+**`main` wird nur nach ausdrücklicher Zustimmung für den jeweiligen Release aktualisiert.** Der lokale Pre-Push-Hook blockiert main standardmässig. Der Produktionsbranch und sein bestehender Coming-soon-Stand werden bei der Zusammenführung nicht verändert.
+
+Der lokale Ordner zeigt jeweils den ausgecheckten Branch, standardmässig `develop`. Ein Wechsel zu `main` zeigt im selben Ordner die Coming-soon-Dateien. Die bisherigen Ordner «Coming-soon», «Landingpage – Handover» und «Trash» bleiben als separate Stände erhalten; sie werden erst in einem späteren, ausdrücklich angeforderten Schritt aufgeräumt. Das aktive Git-Repository liegt ausschliesslich hier.
 
 ## Lokal ansehen
 
-`index.html` direkt im Browser öffnen. Kein Server und keine Installation nötig.
+`index.html` im eigenen Browser öffnen. Kein Build und keine Installation nötig. Lokale Änderungen können vor dem Push geprüft werden. Ein Vorschauserver wird nur auf ausdrücklichen Wunsch gestartet.
 
-## Auf GitHub und Netlify verwenden
+Die Landingpage übernimmt den aktuellen Stand aus «Landingpage – Handover», einschliesslich späterem Fade-in, grösseren mobilen Team-Porträts, weissem Favicon, verlinktem Soundbox-Foto und mobilem privatem Bildfokus von 60 %. Titel: «Ambar: Sound, Code, Kreativität».
 
-1. Den Inhalt dieses Ordners ins neue Repository hochladen, sodass `index.html` direkt auf der obersten Ebene liegt. Nicht den gesamten AMBAR-Arbeitsordner hochladen.
-2. Den Ordner `assets` samt Unterordnern mit hochladen. Die Seite verwendet die Original-Bildmarke und die lokal gespeicherte Space-Grotesk-Schrift.
-3. In Netlify das Repository verbinden und Branch `main` auswählen. Kein Build-Befehl. Das Veröffentlichungsverzeichnis ist `.` und bereits in `netlify.toml` hinterlegt.
-4. Die Netlify-Vorschau ist eingerichtet: https://develop--ambar-website.netlify.app (aktuell nur nach Anmeldung als Eigentümerin). DNS und öffentlicher Launch folgen später nach Freigabe.
+## Private Fotos
 
-Der Ordner enthält keine Fotos, privaten Originalbilder oder Figma-Ausschnittdaten. Kein JavaScript, Tracking, externe Schriftdienste oder andere externe Laufzeitabhängigkeiten. Weisses Favicon entsprechend dem zuletzt vereinbarten Stand. Seitentitel: «Ambar: Sound, Code, Kreativität».
+Die private Originaldatei wurde bei der Zusammenführung weder geöffnet noch kopiert oder hochgeladen. Auf Netlify bleibt der Bildbereich deshalb zunächst ein Platzhalter. Dateiname und Ausschnittwerte sind in `private-image-layout.json` hinterlegt; die Bildposition wird im Code umgesetzt.
 
-Die Dateien wurden statisch auf Struktur und lokale Verweise geprüft. Das lokale Git-Repository ist mit `https://github.com/rinalou/ambar-website` verbunden. Wir arbeiten lokal auf `develop` und pushen Änderungen auf diesen Branch; Netlify stellt dafür eine separate Branch-Vorschau bereit. `main` ist ausschliesslich Produktion: Änderungen werden nur nach ausdrücklicher Freigabe der Eigentümerin für den jeweiligen Release dorthin übernommen. Der lokale Pre-Push-Hook blockiert main standardmässig. Der Assistent übernimmt die weiteren Commits und die Netlify-Verwaltung. DNS-Änderungen bei Hostpoint nimmt die Eigentümerin selbst vor, sobald alles bereit ist. Details stehen in NETLIFY.md.
+Für die eigene lokale Ansicht kann die Eigentümerin das Original selbst unter folgendem Pfad ergänzen:
+
+`assets/private/AMBAR_Erporbung_191126_IMG_4894_c2026_G1.jpg`
+
+Dieser Ordner ist bis auf seine Anleitung von Git ausgeschlossen. Lokales Ergänzen veröffentlicht das Foto daher nicht. Eine spätere Bereitstellung für die Website stimmen wir separat ab; Originalbilder werden nicht automatisch in Commits aufgenommen.
+
+Für jede Durchsicht durch den Assistenten **`?review=1`** an die Seitenadresse anhängen, beispielsweise `https://develop--ambar-website.netlify.app/?review=1`. Dadurch bleiben private Bildpfade inaktiv, auch wenn lokal ein Original vorhanden ist. Nur die Eigentümerin beurteilt Ausschnitte anhand der Originalbilder.
+
+## Hosting
+
+Statisches HTML/CSS/JavaScript, lokale Schriften und Bildressourcen. Netlify verwendet `netlify.toml`, keinen Build-Befehl und das Veröffentlichungsverzeichnis `.`. `.netlify` und lokale Zugangsdaten werden nicht versioniert.
+
+DNS bei Hostpoint und der öffentliche Launch werden später umgesetzt, sobald die Eigentümerin sie freigibt. Keine DNS-Änderung ist Teil dieser Zusammenführung. Details: NETLIFY.md.
