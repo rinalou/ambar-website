@@ -1,0 +1,15 @@
+@font-face{
+  font-family:Space;
+  src:url('assets/fonts/SpaceGrotesk-VariableFont_wght.ttf') format('truetype');
+  font-style:normal;
+  font-weight:300 700;
+  font-display:swap;
+}
+*{box-sizing:border-box}
+html{background:#fff;color:#323232}
+body{margin:0;font-family:Space,Arial,sans-serif}
+main{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px}
+.coming-soon{text-align:center;transform:translateY(-.8vh)}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;font-size:28px;line-height:36px;font-weight:700}
+.brand img{display:block;flex:none;width:32px;height:34px}
+.coming-soon p{margin:0;font-size:14px;line-height:20px;font-weight:700}
