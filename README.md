@@ -15,4 +15,4 @@ Kleine statische Platzhalterseite nach dem bereinigten Figma-Frame `4:273`. Die 
 
 Der Ordner enthält keine Fotos, privaten Originalbilder oder Figma-Ausschnittdaten. Kein JavaScript, Tracking, externe Schriftdienste oder andere externe Laufzeitabhängigkeiten. Weisses Favicon entsprechend dem zuletzt vereinbarten Stand. Seitentitel: «Ambar: Sound, Code, Kreativität».
 
-Diese Dateien wurden erstellt und statisch auf Struktur und lokale Verweise geprüft. Keine Browser-Vorschau gestartet, kein Repository erstellt und nichts veröffentlicht.
+Die Dateien wurden statisch auf Struktur und lokale Verweise geprüft. Das lokale Git-Repository ist mit `https://github.com/rinalou/ambar-website` verbunden und folgt dessen bestehendem `main`-Branch. Der Assistent übernimmt auf Wunsch der Eigentümerin die weiteren Commits sowie die Einrichtung von GitHub und Netlify. DNS-Änderungen bei Hostpoint nimmt die Eigentümerin selbst vor. Eine Veröffentlichung über Netlify ist noch nicht eingerichtet.
