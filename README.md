@@ -27,9 +27,9 @@ Private Originalfotos werden ausschliesslich von der Eigentümerin manuell im se
 
 Der Code verwendet bereits diese Adresse:
 
-`https://media.ambar.ch/AMBAR_Erporbung_191126_IMG_4885_c2026_G2.jpg`
+`https://media.ambar.ch/private/AMBAR_Erporbung_191126_IMG_4885_c2026_G2.jpg`
 
-Das Foto direkt im obersten Verzeichnis des Medien-Uploads ablegen; Dateiname und Gross-/Kleinschreibung müssen stimmen. «Erporbung» entspricht der gelieferten Figma-Ebene. Solange das Foto fehlt oder nicht geladen werden kann, bleibt der graue Platzhalter sichtbar. Die Ausschnittwerte aus dem Handover vom 16. Dezember 2026 sind rechnerisch übertragen (Desktop-Fokus 89.3039683052 %, mobiler Fokus weiterhin 60 %). Das Originalfoto wurde nicht abgerufen.
+Das Foto im Unterordner private des Medien-Uploads ablegen; Dateiname und Gross-/Kleinschreibung müssen stimmen. «Erporbung» entspricht der gelieferten Figma-Ebene. Solange das Foto fehlt oder nicht geladen werden kann, bleibt der graue Platzhalter sichtbar. Die Ausschnittwerte aus dem Handover vom 16. Dezember 2026 sind rechnerisch übertragen (Desktop-Fokus 89.3039683052 %, mobiler Fokus weiterhin 60 %). Das Originalfoto wurde nicht abgerufen.
 
 Netlify veröffentlicht beim manuellen Upload jeweils einen vollständigen Ordnerstand. Daher für ein Update den gesamten Medienordner einschliesslich bereits vorhandener Bilder und index.html hochladen. Eine Startvorlage ohne Fotos liegt ausserhalb dieses Repositories unter `Tools/Ambar-media-starter.zip`. Die Eigentümerin verwaltet den eigentlichen Bilderordner selbst, an einem separaten Ort.
 
