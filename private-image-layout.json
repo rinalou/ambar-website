@@ -1,7 +1,7 @@
 {
   "schema": "ambar-private-image-handoff",
   "version": 1,
-  "frameName": "Onepager – vor Launch",
+  "frameName": "Landing Page",
   "frameSize": {
     "width": 1440,
     "height": 5995
@@ -16,14 +16,15 @@
     "Nur Bilder innerhalb von Private_-Ebenen sind ersetzt; andere Bilder bleiben erhalten.",
     "Keine Bilddateien, Bild-Hashes oder Original-Bildmasse ausgelesen. Ausschnittmatrizen sind unverändert aus Figma übernommen.",
     "Noch keine Prüfung der Ausschnittübertragung nach HTML/CSS. Zuerst mit Testbildern vergleichen.",
-    "Nur diesen bereinigten Frame in eine neue, separate Figma-Datei kopieren. Nicht die Originaldatei weitergeben."
+    "Nur diesen bereinigten Frame in eine neue, separate Figma-Datei kopieren. Nicht die Originaldatei weitergeben.",
+    "Dateiendung .jpg durch die Eigentümerin bestätigt. Ausschnitt rechnerisch übertragen; Originalfoto nicht abgerufen. Mobiler Fokus bleibt auf Wunsch bei 60 %."
   ],
   "images": [
     {
       "slot": "private-001",
-      "filename": "AMBAR_Erporbung_191126_IMG_4894_c2026_G1.jpg",
-      "marker": "Private_AMBAR_Erporbung_191126_IMG_4894_c2026_G1.jpg",
-      "layerName": "Private_AMBAR_Erporbung_191126_IMG_4894_c2026_G1.jpg",
+      "filename": "AMBAR_Erporbung_191126_IMG_4885_c2026_G2.jpg",
+      "marker": "Private_AMBAR_Erporbung_191126_IMG_4885_c2026_G2",
+      "layerName": "Private_AMBAR_Erporbung_191126_IMG_4885_c2026_G2",
       "geometry": {
         "width": 412,
         "height": 414,
@@ -58,7 +59,7 @@
       },
       "ancestorFrames": [
         {
-          "name": "Onepager – vor Launch",
+          "name": "Landing Page",
           "geometry": {
             "width": 1440,
             "height": 5995,
@@ -168,7 +169,7 @@
       "paints": [
         {
           "property": "fills",
-          "index": 1,
+          "index": 0,
           "crop": {
             "type": "IMAGE",
             "scaleMode": "CROP",
@@ -181,7 +182,7 @@
               [
                 0,
                 0.6697393655776978,
-                0.2880776524543762
+                0.29493585228919983
               ]
             ],
             "rotation": null,
@@ -200,7 +201,7 @@
           }
         }
       ],
-      "mediaUrl": "https://media.ambar.ch/AMBAR_Erporbung_191126_IMG_4894_c2026_G1.jpg"
+      "mediaUrl": "https://media.ambar.ch/AMBAR_Erporbung_191126_IMG_4885_c2026_G2.jpg"
     }
   ]
 }
