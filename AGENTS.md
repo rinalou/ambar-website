@@ -10,6 +10,7 @@
 - No framework, dependencies or build step is required; Netlify publishes `.`.
 - Never read, preview, copy, stage or upload private photographs without a new explicit instruction permitting that action. Public/unmarked imagery from the sanitised Figma handover is allowed. `assets/private/` is ignored except its README. Use the existing data-private-src mapping and placeholder; do not scan this directory.
 - Before any browser preview of the full landing page, use `?review=1` so private resource paths remain inactive. Never open previews containing private photos. The owner performs the actual private-photo crop checks.
+- Private photos are served from `https://media.ambar.ch/` and uploaded manually by the owner to the separate `ambar-media` Netlify project. Never fetch, download, preview, list or inspect media image files; do not visit media URLs. Metadata-only project configuration is allowed. Review mode must keep the external media URLs inactive too.
 - For Figma updates, use only the user's sanitised Ambar-Handover file, not the original design containing private pictures.
 - Avoid including operating-system files, secrets, local credentials or unrelated workspace folders in commits.
 - Keep fonts local and preserve their licence files.

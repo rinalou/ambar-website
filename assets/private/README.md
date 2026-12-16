@@ -1,11 +1,9 @@
-# Originalfoto selbst einsetzen
+# Private Fotos liegen separat
 
-Hier die Datei mit exakt diesem Namen ablegen:
+Die Website verwendet jetzt `https://media.ambar.ch/` statt dieses lokalen Ordners.
+
+Die Eigentümerin lädt das Foto selbst in das separate Netlify-Projekt **ambar-media**, direkt ins oberste Verzeichnis, unter diesem Namen:
 
 `AMBAR_Erporbung_191126_IMG_4894_c2026_G1.jpg`
 
-Die Schreibweise entspricht deiner Figma-Ebene (einschliesslich «Erporbung»). Falls du den Namen ändern möchtest, auch `data-private-src` in index.html und die Zuordnung in private-image-layout.json anpassen.
-
-Die Originaldatei wurde vom Assistenten nicht geöffnet oder kopiert. Solange sie fehlt, zeigt die Seite den grauen Figma-Platzhalter. Sobald sie hier liegt, lädt dein Browser sie selbst. Die gespeicherten Ausschnittwerte sind bereits eingebaut. Verwende das gleiche Ausgangsbild wie in Figma, ohne vorab einen anderen Ausschnitt zu exportieren.
-
-Für eine spätere Durchsicht durch den Assistenten die Seite ausschliesslich mit `?review=1` öffnen lassen. Dann bleiben die privaten Dateipfade inaktiv und es wird nur der Platzhalter gezeigt. Keine Screenshots mit dem Originalfoto an den Assistenten senden.
+Der Assistent lädt keine Originalfotos und greift nicht auf sie zu. Dieser lokale Ordner bleibt von Git ausgeschlossen, ausser dieser Anleitung. Für die Durchsicht der Website immer `?review=1` verwenden; dann bleiben auch die externen Medienadressen inaktiv.

@@ -6,8 +6,8 @@ Ein aktives Repository für die Ambar-Projektwebsite: **Code → ambar-website**
 
 | Branch | Inhalt | Netlify |
 | --- | --- | --- |
-| `main` | Bestehende Coming-soon-Seite | https://ambar-website.netlify.app/ |
-| `develop` | Landingpage aus «Landingpage – Handover», Grundlage für die weitere Website | https://develop--ambar-website.netlify.app/ |
+| `main` | Bestehende Coming-soon-Seite | https://ambar.ch/ |
+| `develop` | Landingpage aus «Landingpage – Handover», Grundlage für die weitere Website | https://beta.ambar.ch/ |
 
 Wir arbeiten lokal auf `develop`. Nach einer Änderung prüft der Assistent den betroffenen Bereich, erstellt einen Commit und pusht auf `develop`. Netlify aktualisiert daraus automatisch die Branch-Vorschau. Beide Netlify-Adressen sind seit der ausdrücklichen Freigabe am 15. Dezember 2026 öffentlich und ohne Anmeldung erreichbar.
 
@@ -23,18 +23,20 @@ Die Landingpage übernimmt den aktuellen Stand aus «Landingpage – Handover»,
 
 ## Private Fotos
 
-Die private Originaldatei wurde bei der Zusammenführung weder geöffnet noch kopiert oder hochgeladen. Auf Netlify bleibt der Bildbereich deshalb zunächst ein Platzhalter. Dateiname und Ausschnittwerte sind in `private-image-layout.json` hinterlegt; die Bildposition wird im Code umgesetzt.
+Private Originalfotos werden ausschliesslich von der Eigentümerin manuell im separaten Netlify-Projekt **ambar-media** bereitgestellt. Sie bleiben ausserhalb des Website-Repositories. Der Assistent öffnet, lädt oder prüft keine Fotodateien auf diesem Medienhost.
 
-Für die eigene lokale Ansicht kann die Eigentümerin das Original selbst unter folgendem Pfad ergänzen:
+Der Code verwendet bereits diese Adresse:
 
-`assets/private/AMBAR_Erporbung_191126_IMG_4894_c2026_G1.jpg`
+`https://media.ambar.ch/AMBAR_Erporbung_191126_IMG_4894_c2026_G1.jpg`
 
-Dieser Ordner ist bis auf seine Anleitung von Git ausgeschlossen. Lokales Ergänzen veröffentlicht das Foto daher nicht. Eine spätere Bereitstellung für die Website stimmen wir separat ab; Originalbilder werden nicht automatisch in Commits aufgenommen.
+Das Foto direkt im obersten Verzeichnis des Medien-Uploads ablegen; Dateiname und Gross-/Kleinschreibung müssen stimmen. «Erporbung» entspricht der gelieferten Figma-Ebene. Solange das Foto fehlt oder nicht geladen werden kann, bleibt der graue Platzhalter sichtbar. Die Ausschnittwerte sind unverändert eingebaut.
 
-Für jede Durchsicht durch den Assistenten **`?review=1`** an die Seitenadresse anhängen, beispielsweise `https://develop--ambar-website.netlify.app/?review=1`. Dadurch bleiben private Bildpfade inaktiv, auch wenn lokal ein Original vorhanden ist. Nur die Eigentümerin beurteilt Ausschnitte anhand der Originalbilder.
+Netlify veröffentlicht beim manuellen Upload jeweils einen vollständigen Ordnerstand. Daher für ein Update den gesamten Medienordner einschliesslich bereits vorhandener Bilder und index.html hochladen. Eine Startvorlage ohne Fotos liegt ausserhalb dieses Repositories unter `Tools/Ambar-media-starter.zip`. Die Eigentümerin verwaltet den eigentlichen Bilderordner selbst, an einem separaten Ort.
+
+Für jede Durchsicht durch den Assistenten **`?review=1`** an die Adresse anhängen: `https://beta.ambar.ch/?review=1`. Dieser Modus aktiviert die externen Bildpfade nicht. Keine Vorschau ohne Review-Modus öffnen lassen, sobald echte Fotos hochgeladen wurden. Nur die Eigentümerin prüft die Originalausschnitte.
 
 ## Hosting
 
 Statisches HTML/CSS/JavaScript, lokale Schriften und Bildressourcen. Netlify verwendet `netlify.toml`, keinen Build-Befehl und das Veröffentlichungsverzeichnis `.`. `.netlify` und lokale Zugangsdaten werden nicht versioniert.
 
-Die Eigentümerin hat die DNS-Einträge bei Hostpoint nach eigener Angabe ergänzt und den öffentlichen Zugriff freigegeben. Netlify wartet noch auf die DNS-Verbindung für ambar.ch; das HTTPS-Zertifikat soll danach automatisch ausgestellt werden. Der Assistent verändert keine DNS-Einträge und aktualisiert main weiterhin nur nach gesonderter Release-Freigabe. Details: NETLIFY.md.
+DNS liegt weiterhin bei Hostpoint. ambar.ch und beta.ambar.ch wurden am 16. Dezember 2026 mit gültigen TLS-Zertifikaten und HTTP 200 geprüft; www.ambar.ch leitet sicher zu ambar.ch weiter. Das Medienprojekt ist separat und hat keine Git-Verbindung. Details und Zertifikatsstatus stehen in NETLIFY.md. main wird weiterhin nur nach gesonderter Release-Freigabe aktualisiert.
