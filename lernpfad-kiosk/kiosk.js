@@ -13,21 +13,30 @@ function specs(path){
 }
 function render(){
   const data=new FormData(form);
+  const selections=[...form.querySelectorAll('input[type="checkbox"]')];
+  const allSelected=selections.every(input=>input.checked);
+  document.querySelector('#toggle-all').textContent=allSelected?'Alle deaktivieren':'Alle auswählen';
   const maxLessons=Math.min(30,Math.max(3,Number(duration.value)||3));
   document.querySelector('#duration-value').value=String(maxLessons);
   duration.setAttribute('aria-valuetext',`Bis zu ${maxLessons} Lektionen`);
   duration.style.setProperty('--range-progress',`${(maxLessons-3)/27*100}%`);
-  const matches=filterPaths(paths,{hardware:data.getAll('hardware'),goals:data.getAll('goal'),level:data.get('level')||'all',maxLessons});
+  const matches=filterPaths(paths,{hardware:data.getAll('hardware'),goals:data.getAll('goal'),levels:data.getAll('level'),maxLessons});
   updateResults(matches.map(path=>path.id).join('|'),()=>{
     document.querySelector('#result-count').textContent=`${matches.length} von ${paths.length} Lernpfaden`;
     document.querySelector('#empty').hidden=matches.length!==0;
     results.innerHTML=matches.map(path=>{
     const arrow='<span class="arrow"><img src="../assets/5ead2ababcfa822e.svg" alt=""></span>';
-    const open=path.url?`<a class="open-path-button" href="${path.url}" target="_blank" rel="noopener noreferrer" aria-label="${path.title}: Lernpfad öffnen (neuer Tab)">Lernpfad öffnen${arrow}</a>`:'<span class="open-path-button is-unavailable" aria-disabled="true" title="Für diesen Beispiel-Lernpfad ist noch kein Link hinterlegt">Lernpfad öffnen</span>';
+    const open=path.url?`<a class="open-path-button" href="${path.url}" target="_blank" rel="noopener noreferrer" aria-label="${path.title}: Zum Lernpfad (neuer Tab)">Zum Lernpfad${arrow}</a>`:'<span class="open-path-button is-unavailable" aria-disabled="true" title="Für diesen Beispiel-Lernpfad ist noch kein Link hinterlegt">Zum Lernpfad</span>';
     return `<article class="path-card"><p class="eyebrow">Lernpfad</p><h3>${path.title}</h3><p class="path-description serif">${path.description}</p>${specs(path)}<div class="card-actions"><button type="button" class="start-button" data-path="${path.id}" aria-label="${path.title}: Details öffnen">Details</button>${open}</div></article>`;
   }).join('');
   });
 }
+document.querySelector('#toggle-all').addEventListener('click',()=>{
+  const selections=[...form.querySelectorAll('input[type="checkbox"]')];
+  const checked=!selections.every(input=>input.checked);
+  selections.forEach(input=>{input.checked=checked;});
+  render();
+});
 form.addEventListener('input',render);
 form.addEventListener('change',render);
 form.addEventListener('reset',()=>queueMicrotask(render));
@@ -37,12 +46,12 @@ results.addEventListener('click',event=>{
   const path=paths.find(path=>path.id===button.dataset.path);if(!path)return;
   opener=button;
   document.querySelector('#dialog-title').textContent=path.title;
-  document.querySelector('#dialog-description').textContent=path.description;
+  document.querySelector('#dialog-description').textContent=path.detail||path.description;
   document.querySelector('#dialog-specs').innerHTML=specs(path);
   const open=document.querySelector('#dialog-open');
   open.hidden=!path.url;
   if(path.url)open.href=path.url;else open.removeAttribute('href');
-  document.querySelector('#dialog-note').textContent=path.url?'Vorschau für die gemeinsame Besprechung. Der Lernpfad öffnet sich in einem neuen Tab in der Edu-App.':'Dieser Lernpfad ist ein Beispiel für die gemeinsame Besprechung. Ein direkter Lernpfad-Link ist noch nicht hinterlegt.';
+  document.querySelector('#dialog-note').textContent=path.url?'':'Für diesen Lernpfad ist noch kein Link hinterlegt.';
   dialog.showModal();
 });
 document.querySelector('#close-dialog').addEventListener('click',()=>dialog.close());
