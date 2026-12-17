@@ -1,10 +1,12 @@
 import {paths,filterPaths} from './paths.js';
+import {createResultsTransition} from './transitions.js';
 const form=document.querySelector('#filters');
 const results=document.querySelector('#results');
 const duration=document.querySelector('#duration');
 const lessons=document.querySelector('#lessons');
 const dialog=document.querySelector('#path-dialog');
 let opener;
+const updateResults=createResultsTransition(document.querySelector('#results-surface'),window.matchMedia('(prefers-reduced-motion: reduce)'));
 const icons=['4bd29f69e80455e8.svg','cf1d1af2cbe8e76b.svg','040e8d867d90f038.svg','66822ef035154d5d.svg'];
 function specs(path){
   const values=[['Level',`${path.level}. Sek`],['Dauer',`${path.lessons} Lektionen`],['Lernziel',path.goalLabel],['Hardware',path.hardwareLabel]];
@@ -15,13 +17,15 @@ function render(){
   document.querySelector('#lesson-control').hidden=duration.value!=='lessons';
   const maxLessons=duration.value==='all'?Infinity:duration.value==='lessons'?Math.min(30,Math.max(1,Number(lessons.value)||1)):Number(duration.value);
   const matches=filterPaths(paths,{hardware:data.getAll('hardware'),goals:data.getAll('goal'),level:data.get('level'),maxLessons});
-  document.querySelector('#result-count').textContent=`${matches.length} von ${paths.length} Lernpfaden`;
-  document.querySelector('#empty').hidden=matches.length!==0;
-  results.innerHTML=matches.map(path=>{
+  updateResults(matches.map(path=>path.id).join('|'),()=>{
+    document.querySelector('#result-count').textContent=`${matches.length} von ${paths.length} Lernpfaden`;
+    document.querySelector('#empty').hidden=matches.length!==0;
+    results.innerHTML=matches.map(path=>{
     const arrow='<span class="arrow"><img src="../assets/5ead2ababcfa822e.svg" alt=""></span>';
     const open=path.url?`<a class="open-path-button" href="${path.url}" target="_blank" rel="noopener noreferrer" aria-label="${path.title}: Lernpfad öffnen (neuer Tab)">Lernpfad öffnen${arrow}</a>`:'<span class="open-path-button is-unavailable" aria-disabled="true" title="Für diesen Beispiel-Lernpfad ist noch kein Link hinterlegt">Link folgt</span>';
     return `<article class="path-card"><p class="eyebrow">Lernpfad</p><h3>${path.title}</h3><p class="path-description serif">${path.description}</p>${specs(path)}<div class="card-actions"><button type="button" class="start-button" data-path="${path.id}" aria-label="${path.title}: Details öffnen">Details</button>${open}</div>${path.sample?'<p class="sample-tag">Beispielinhalt · zur Besprechung</p>':''}</article>`;
   }).join('');
+  });
 }
 form.addEventListener('input',render);
 form.addEventListener('change',render);
