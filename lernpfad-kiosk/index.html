@@ -11,13 +11,11 @@
   <a class="skip-link" href="#filters">Zu den Filtern</a>
   <main>
     <header class="kiosk-intro">
-      <p class="prototype-label">Ambar · Lernpfad-Kiosk · Prototyp</p>
       <h1>Einsteigen mit <span>fertigen Lernpfaden</span></h1>
       <p class="serif">Mit unserem Lernpfad-Kiosk findest du als Lehrperson den passenden Lernpfad für deine Klasse. Wähle dafür einfach die zutreffenden Filter aus.</p>
     </header>
     <form id="filters" class="filters" aria-label="Lernpfade filtern">
       <fieldset class="level-filter"><legend><img src="../assets/941ba585bc117b49.svg" alt="">Level</legend><p class="filter-help serif">Stufe der Klasse</p>
-        <label><input type="radio" name="level" value="all" checked>Alle Stufen</label>
         <label><input type="radio" name="level" value="p3">3. Primarstufe</label>
         <label><input type="radio" name="level" value="p4">4. Primarstufe</label>
         <label><input type="radio" name="level" value="p5">5. Primarstufe</label>
@@ -42,15 +40,12 @@
       </fieldset>
       <fieldset><legend><img src="../assets/01b8c61a7c386448.svg" alt="">Dauer</legend><p class="filter-help serif">Verfügbare Unterrichtszeit</p>
         <label class="duration-value" for="duration">Bis zu <output id="duration-value" for="duration">30</output> Lektionen</label>
-        <input id="duration" class="duration-slider" name="duration" type="range" min="3" max="30" step="1" value="30" aria-label="Maximal verfügbare Unterrichtszeit" aria-valuetext="Bis zu 30 Lektionen" aria-describedby="duration-help">
+        <input id="duration" class="duration-slider" name="duration" type="range" min="3" max="30" step="1" value="30" aria-label="Maximal verfügbare Unterrichtszeit" aria-valuetext="Bis zu 30 Lektionen">
         <div class="duration-limits" aria-hidden="true"><span>3 Lektionen</span><span>30 Lektionen</span></div>
-        <p id="duration-help" class="duration-help">Zeigt Lernpfade, die in die verfügbare Zeit passen.</p>
       </fieldset>
-      <div class="filter-footer"><p>Hardware: Alle benötigten Geräte müssen vorhanden sein. Bei mehreren Lernzielen genügt eine Übereinstimmung.</p><button type="reset" class="reset-button">Filter zurücksetzen</button></div>
     </form>
-    <section aria-labelledby="results-heading" class="results-section">
-      <div class="results-heading"><h2 id="results-heading">Passende Lernpfade</h2><p id="result-count" role="status" aria-live="polite" aria-atomic="true"></p></div>
-      <p class="sample-note">Diskussionsstand: Inhalte und Voraussetzungen dienen zur Erprobung der Filter und werden mit dem Edu-Team abgestimmt.</p>
+    <section aria-label="Lernpfade" class="results-section">
+      <p id="result-count" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
       <div id="results-surface"><div id="results" class="path-grid"></div>
       <div id="empty" class="empty-state" hidden><h3>Kein Lernpfad passt zu dieser Auswahl.</h3><p>Versuche mehr Unterrichtszeit, andere Lernziele oder eine andere Schulstufe.</p><button type="button" id="empty-reset" class="reset-button">Alle Lernpfade anzeigen</button></div>
       <noscript>Bitte aktiviere JavaScript, um die Lernpfade und Filter zu nutzen.</noscript></div>

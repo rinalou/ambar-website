@@ -17,14 +17,14 @@ function render(){
   document.querySelector('#duration-value').value=String(maxLessons);
   duration.setAttribute('aria-valuetext',`Bis zu ${maxLessons} Lektionen`);
   duration.style.setProperty('--range-progress',`${(maxLessons-3)/27*100}%`);
-  const matches=filterPaths(paths,{hardware:data.getAll('hardware'),goals:data.getAll('goal'),level:data.get('level'),maxLessons});
+  const matches=filterPaths(paths,{hardware:data.getAll('hardware'),goals:data.getAll('goal'),level:data.get('level')||'all',maxLessons});
   updateResults(matches.map(path=>path.id).join('|'),()=>{
     document.querySelector('#result-count').textContent=`${matches.length} von ${paths.length} Lernpfaden`;
     document.querySelector('#empty').hidden=matches.length!==0;
     results.innerHTML=matches.map(path=>{
     const arrow='<span class="arrow"><img src="../assets/5ead2ababcfa822e.svg" alt=""></span>';
-    const open=path.url?`<a class="open-path-button" href="${path.url}" target="_blank" rel="noopener noreferrer" aria-label="${path.title}: Lernpfad öffnen (neuer Tab)">Lernpfad öffnen${arrow}</a>`:'<span class="open-path-button is-unavailable" aria-disabled="true" title="Für diesen Beispiel-Lernpfad ist noch kein Link hinterlegt">Link folgt</span>';
-    return `<article class="path-card"><p class="eyebrow">Lernpfad</p><h3>${path.title}</h3><p class="path-description serif">${path.description}</p>${specs(path)}<div class="card-actions"><button type="button" class="start-button" data-path="${path.id}" aria-label="${path.title}: Details öffnen">Details</button>${open}</div>${path.sample?'<p class="sample-tag">Beispielinhalt · zur Besprechung</p>':''}</article>`;
+    const open=path.url?`<a class="open-path-button" href="${path.url}" target="_blank" rel="noopener noreferrer" aria-label="${path.title}: Lernpfad öffnen (neuer Tab)">Lernpfad öffnen${arrow}</a>`:'<span class="open-path-button is-unavailable" aria-disabled="true" title="Für diesen Beispiel-Lernpfad ist noch kein Link hinterlegt">Lernpfad öffnen</span>';
+    return `<article class="path-card"><p class="eyebrow">Lernpfad</p><h3>${path.title}</h3><p class="path-description serif">${path.description}</p>${specs(path)}<div class="card-actions"><button type="button" class="start-button" data-path="${path.id}" aria-label="${path.title}: Details öffnen">Details</button>${open}</div></article>`;
   }).join('');
   });
 }
