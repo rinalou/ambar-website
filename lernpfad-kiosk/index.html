@@ -41,9 +41,10 @@
         <label><input type="checkbox" name="goal" value="calliope" checked>Calliope Mini kennenlernen</label>
       </fieldset>
       <fieldset><legend><img src="../assets/01b8c61a7c386448.svg" alt="">Dauer</legend><p class="filter-help serif">Verfügbare Unterrichtszeit</p>
-        <label class="select-label" for="duration">Maximaler Umfang</label>
-        <select id="duration" name="duration"><option value="all">Beliebig</option value="lessons">Lektionen wählen</option><option value="4">Halbtag (bis 4 Lektionen)</option><option value="30">Projektwoche (bis 30 Lektionen)</option></select>
-        <div id="lesson-control" hidden><label class="select-label" for="lessons">Anzahl Lektionen</label><input id="lessons" name="lessons" type="number" min="1" max="30" value="3"></div>
+        <label class="duration-value" for="duration">Bis zu <output id="duration-value" for="duration">30</output> Lektionen</label>
+        <input id="duration" class="duration-slider" name="duration" type="range" min="3" max="30" step="1" value="30" aria-label="Maximal verfügbare Unterrichtszeit" aria-valuetext="Bis zu 30 Lektionen" aria-describedby="duration-help">
+        <div class="duration-limits" aria-hidden="true"><span>3 Lektionen</span><span>30 Lektionen</span></div>
+        <p id="duration-help" class="duration-help">Zeigt Lernpfade, die in die verfügbare Zeit passen.</p>
       </fieldset>
       <div class="filter-footer"><p>Hardware: Alle benötigten Geräte müssen vorhanden sein. Bei mehreren Lernzielen genügt eine Übereinstimmung.</p><button type="reset" class="reset-button">Filter zurücksetzen</button></div>
     </form>

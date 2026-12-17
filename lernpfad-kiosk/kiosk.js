@@ -3,7 +3,6 @@ import {createResultsTransition} from './transitions.js';
 const form=document.querySelector('#filters');
 const results=document.querySelector('#results');
 const duration=document.querySelector('#duration');
-const lessons=document.querySelector('#lessons');
 const dialog=document.querySelector('#path-dialog');
 let opener;
 const updateResults=createResultsTransition(document.querySelector('#results-surface'),window.matchMedia('(prefers-reduced-motion: reduce)'));
@@ -14,8 +13,10 @@ function specs(path){
 }
 function render(){
   const data=new FormData(form);
-  document.querySelector('#lesson-control').hidden=duration.value!=='lessons';
-  const maxLessons=duration.value==='all'?Infinity:duration.value==='lessons'?Math.min(30,Math.max(1,Number(lessons.value)||1)):Number(duration.value);
+  const maxLessons=Math.min(30,Math.max(3,Number(duration.value)||3));
+  document.querySelector('#duration-value').value=String(maxLessons);
+  duration.setAttribute('aria-valuetext',`Bis zu ${maxLessons} Lektionen`);
+  duration.style.setProperty('--range-progress',`${(maxLessons-3)/27*100}%`);
   const matches=filterPaths(paths,{hardware:data.getAll('hardware'),goals:data.getAll('goal'),level:data.get('level'),maxLessons});
   updateResults(matches.map(path=>path.id).join('|'),()=>{
     document.querySelector('#result-count').textContent=`${matches.length} von ${paths.length} Lernpfaden`;
