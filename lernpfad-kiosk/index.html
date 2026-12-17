@@ -16,27 +16,34 @@
       <p class="serif">Mit unserem Lernpfad-Kiosk findest du als Lehrperson den passenden Lernpfad für deine Klasse. Wähle dafür einfach die zutreffenden Filter aus.</p>
     </header>
     <form id="filters" class="filters" aria-label="Lernpfade filtern">
-      <fieldset><legend>Hardware</legend><p class="filter-help serif">Pro Schüler:in vorhanden</p>
-        <label><input type="checkbox" name="hardware" value="calliope" checked>Calliope Mini + USB-Kabel</label>
+      <fieldset class="level-filter"><legend><img src="../assets/941ba585bc117b49.svg" alt="">Level</legend><p class="filter-help serif">Stufe der Klasse</p>
+        <label><input type="radio" name="level" value="all" checked>Alle Stufen</label>
+        <label><input type="radio" name="level" value="p3">3. Primarstufe</label>
+        <label><input type="radio" name="level" value="p4">4. Primarstufe</label>
+        <label><input type="radio" name="level" value="p5">5. Primarstufe</label>
+        <label><input type="radio" name="level" value="p6">6. Primarstufe</label>
+        <label><input type="radio" name="level" value="1">1. Sekundarstufe</label>
+        <label><input type="radio" name="level" value="2">2. Sekundarstufe</label>
+        <label><input type="radio" name="level" value="3">3. Sekundarstufe</label>
+      </fieldset>
+      <fieldset><legend><img src="../assets/aafa0dd7c380596c.svg" alt="">Hardware</legend><p class="filter-help serif">Pro Schüler:in vorhanden</p>
+        <label><input type="checkbox" name="hardware" value="calliope" checked>Calliope mini inkl. USB-Kabel</label>
         <label><input type="checkbox" name="hardware" value="notebook" checked>Notebook + WLAN</label>
-        <label><input type="checkbox" name="hardware" value="codebox" checked>Codebox</label>
+        <label><input type="checkbox" name="hardware" value="sensors" checked>Sensoren</label>
+        <label><input type="checkbox" name="hardware" value="actuators" checked>Aktoren</label>
         <label><input type="checkbox" name="hardware" value="craft" checked>Bastelutensilien</label>
       </fieldset>
-      <fieldset><legend>Lernziel</legend><p class="filter-help serif">Worin besteht das Lernziel?</p>
+      <fieldset><legend><img src="../assets/f38e010d6fbb3601.svg" alt="">Lernziel</legend><p class="filter-help serif">Worin besteht das Lernziel?</p>
         <label><input type="checkbox" name="goal" value="soundbox" checked>Soundbox kennenlernen</label>
         <label><input type="checkbox" name="goal" value="programming" checked>Einführung Programmierung</label>
         <label><input type="checkbox" name="goal" value="makecode" checked>MakeCode kennenlernen</label>
         <label><input type="checkbox" name="goal" value="sensors" checked>Sensoren und Aktoren kennenlernen</label>
         <label><input type="checkbox" name="goal" value="calliope" checked>Calliope Mini kennenlernen</label>
       </fieldset>
-      <fieldset><legend>Umfang</legend><p class="filter-help serif">Verfügbare Unterrichtszeit</p>
+      <fieldset><legend><img src="../assets/01b8c61a7c386448.svg" alt="">Dauer</legend><p class="filter-help serif">Verfügbare Unterrichtszeit</p>
         <label class="select-label" for="duration">Maximaler Umfang</label>
         <select id="duration" name="duration"><option value="all">Beliebig</option value="lessons">Lektionen wählen</option><option value="4">Halbtag (bis 4 Lektionen)</option><option value="30">Projektwoche (bis 30 Lektionen)</option></select>
         <div id="lesson-control" hidden><label class="select-label" for="lessons">Anzahl Lektionen</label><input id="lessons" name="lessons" type="number" min="1" max="30" value="3"></div>
-      </fieldset>
-      <fieldset><legend>Level</legend><p class="filter-help serif">Schulstufe der Klasse</p>
-        <label class="select-label" for="level">Passend für</label>
-        <select id="level" name="level"><option value="all">Alle Schulstufen</option><option value="1">1. Sek</option><option value="2">2. Sek</option><option value="3">3. Sek</option></select>
       </fieldset>
       <div class="filter-footer"><p>Hardware: Alle benötigten Geräte müssen vorhanden sein. Bei mehreren Lernzielen genügt eine Übereinstimmung.</p><button type="reset" class="reset-button">Filter zurücksetzen</button></div>
     </form>
@@ -48,6 +55,6 @@
       <noscript>Bitte aktiviere JavaScript, um die Lernpfade und Filter zu nutzen.</noscript>
     </section>
   </main>
-  <dialog id="path-dialog" aria-labelledby="dialog-title"><div class="dialog-content"><button id="close-dialog" class="close-dialog" aria-label="Detailansicht schliessen">Schliessen ×</button><p class="eyebrow">Lernpfad · Vorschau</p><h2 id="dialog-title"></h2><p id="dialog-description" class="serif"></p><div id="dialog-specs"></div><p class="dialog-note">Diese Detailansicht ist ein Prototyp für die gemeinsame Besprechung. Ein direkter Link zu diesem Lernpfad ist noch nicht hinterlegt.</p><a class="start-button" href="https://www.edutools.ch/lernpfad/" target="_blank" rel="noopener noreferrer">Edu-App öffnen ↗</a></div></dialog>
+  <dialog id="path-dialog" aria-labelledby="dialog-title"><div class="dialog-content"><button id="close-dialog" class="close-dialog" aria-label="Detailansicht schliessen">Schliessen ×</button><p class="eyebrow">Lernpfad · Vorschau</p><h2 id="dialog-title"></h2><p id="dialog-description" class="serif"></p><div id="dialog-specs"></div><p class="dialog-note" id="dialog-note"></p><a id="dialog-open" class="start-button" target="_blank" rel="noopener noreferrer" hidden>Lernpfad öffnen ↗</a></div></dialog>
 </body>
 </html>
