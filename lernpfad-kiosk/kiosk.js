@@ -7,7 +7,7 @@ const dialog=document.querySelector('#path-dialog');
 let opener;
 const updateResults=createResultsTransition(document.querySelector('#results-surface'),window.matchMedia('(prefers-reduced-motion: reduce)'));
 const icons=['4bd29f69e80455e8.svg','cf1d1af2cbe8e76b.svg','040e8d867d90f038.svg','66822ef035154d5d.svg'];
-const equipmentKeys={Notebook:'notebook',WLAN:'notebook','Calliope mini':'calliope',Sensoren:'sensors',Aktoren:'actuators',Sensor:'sensors',Aktor:'actuators',Bastelmaterial:'craft',Bastelutensilien:'craft'};
+const equipmentKeys={Notebook:'notebook',WLAN:'notebook','Calliope mini':'calliope',Sensoren:'sensors',Aktoren:'actuators',Sensor:'sensors',Aktor:'actuators',Bastelmaterial:'craft',Bastelutensilien:'craft',Solenoid:'solenoid','USB-Hub':'usb-hub','3.5mm Klinke':'jack'};
 function equipmentMarkup(text,missing){
   return text.split(', ').map(item=>missing.includes(equipmentKeys[item])?`<span class="missing-equipment">${item}</span>`:item).join(', ');
 }
@@ -33,7 +33,9 @@ function render(){
     results.innerHTML=matches.map(path=>{
     const missing=missingById.get(path.id);
     const missingLabel=missing.map(item=>hardwareNames[item]).join(', ');
-    const buy=missing.length?`<button class="buy-button" type="button" disabled title="Kauflink folgt. Fehlende Ausstattung: ${missingLabel}" aria-label="${missing.length} ${missing.length===1?'Produkt':'Produkte'} kaufen – Link folgt. Fehlende Ausstattung: ${missingLabel}">${missing.length} ${missing.length===1?'Produkt':'Produkte'} kaufen<span class="arrow"><img src="../assets/0841f272bb9f77b2.svg" alt=""></span></button>`:'';
+    const buyLabel=`${missing.length} ${missing.length===1?'Produkt':'Produkte'} kaufen`;
+    const buyContent=`${buyLabel}<span class="arrow"><img src="../assets/0841f272bb9f77b2.svg" alt=""></span>`;
+    const buy=!missing.length?'':path.purchaseUrl?`<a class="buy-button" href="${path.purchaseUrl}" target="_blank" rel="noopener noreferrer" aria-label="${buyLabel} (neuer Tab). Fehlende Ausstattung: ${missingLabel}">${buyContent}</a>`:`<button class="buy-button" type="button" disabled title="Kauflink folgt. Fehlende Ausstattung: ${missingLabel}" aria-label="${buyLabel} – Link folgt. Fehlende Ausstattung: ${missingLabel}">${buyContent}</button>`;
     const arrow='<span class="arrow"><img src="../assets/5ead2ababcfa822e.svg" alt=""></span>';
     const linkLabel=path.linkLabel||'Zum Lernpfad';
     const open=path.url?`<a class="open-path-button" href="${path.url}" target="_blank" rel="noopener noreferrer" aria-label="${path.title}: ${linkLabel} (neuer Tab)">${linkLabel}${arrow}</a>`:'<span class="open-path-button is-unavailable" aria-disabled="true" title="Für diesen Beispiel-Lernpfad ist noch kein Link hinterlegt">Zum Lernpfad</span>';
@@ -64,7 +66,7 @@ results.addEventListener('click',event=>{
   open.textContent=`${path.linkLabel||'Zum Lernpfad'} ↗`;
   if(path.url)open.href=path.url;else open.removeAttribute('href');
   const notes=[];
-  if(missing.length)notes.push(`Fehlende Ausstattung: ${missing.map(item=>hardwareNames[item]).join(', ')}. Der Kauflink folgt.`);
+  if(missing.length)notes.push(`Fehlende Ausstattung: ${missing.map(item=>hardwareNames[item]).join(', ')}. ${path.purchaseUrl?'':'Der Kauflink folgt.'}`);
   if(!path.url)notes.push('Für diesen Lernpfad ist noch kein Link hinterlegt.');
   document.querySelector('#dialog-note').textContent=notes.join(' ');
   dialog.showModal();

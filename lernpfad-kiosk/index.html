@@ -9,11 +9,11 @@
 </head>
 <body class="kiosk-page">
   <a class="skip-link" href="#filters">Zu den Filtern</a>
-  <header class="kiosk-brandbar"><a href="../" target="_blank" rel="noopener noreferrer" aria-label="Zur Ambar-Startseite (neuer Tab)"><img src="../assets/2dd4dc2238131ce7.png" alt="Ambar Edu App" width="1285" height="617"></a></header>
   <main>
     <header class="kiosk-intro">
-      <h1>Einsteigen mit <span>fertigen Lernpfaden</span></h1>
-      <p class="serif">Mit dem Lernpfad-Kiosk findest du als Lehrperson den passenden Lernpfad für deine Klasse. Wähle oder deaktiviere dafür einfach die entsprechenden Filter.</p>
+      <p class="kiosk-kicker">Lernpfad-Kiosk</p>
+      <h1>Mit <span>fertigen Lernpfaden</span> einsteigen</h1>
+      <p class="serif">Finde als Lehrperson den passenden Lernpfad für deine Klasse. Wähle oder deaktiviere dafür einfach die entsprechenden Filter.</p>
       <div class="selection-actions"><button type="button" id="toggle-all" class="selection-button">Alle deaktivieren</button></div>
     </header>
     <form id="filters" class="filters" aria-label="Lernpfade filtern">
@@ -30,15 +30,19 @@
       <fieldset><legend><img src="../assets/8514921cd80a744d.svg" alt="">Ausstattung</legend><p class="filter-help serif">Pro Schüler:in vorhanden</p>
         <label><input type="checkbox" name="hardware" value="calliope" checked>Calliope mini inkl. USB-Kabel</label>
         <label><input type="checkbox" name="hardware" value="notebook" checked>Notebook + WLAN</label>
-        <label><input type="checkbox" name="hardware" value="sensors" checked>Sensoren</label>
-        <label><input type="checkbox" name="hardware" value="actuators" checked>Aktoren</label>
+        <label><input type="checkbox" name="hardware" value="sensors" checked>Sensor</label>
+        <label><input type="checkbox" name="hardware" value="actuators" checked>Aktor</label>
+        <label><input type="checkbox" name="hardware" value="solenoid" checked>Solenoid</label>
+        <label><input type="checkbox" name="hardware" value="usb-hub" checked>USB-Hub</label>
+        <label><input type="checkbox" name="hardware" value="jack" checked>3.5mm Klinke</label>
         <label><input type="checkbox" name="hardware" value="craft" checked>Bastelutensilien</label>
       </fieldset>
       <fieldset><legend><img src="../assets/9bdfb6a80617be58.svg" alt="">Lernziel</legend><p class="filter-help serif">Worin besteht das Lernziel?</p>
         <label><input type="checkbox" name="goal" value="soundbox" checked>Soundbox kennenlernen</label>
         <label><input type="checkbox" name="goal" value="programming" checked>Einführung Programmierung</label>
         <label><input type="checkbox" name="goal" value="makecode" checked>MakeCode kennenlernen</label>
-        <label><input type="checkbox" name="goal" value="sensors" checked>Sensoren und Aktoren kennenlernen</label>
+        <label><input type="checkbox" name="goal" value="sensors" checked>Sensoren kennenlernen</label>
+        <label><input type="checkbox" name="goal" value="actuators" checked>Aktoren kennenlernen</label>
         <label><input type="checkbox" name="goal" value="calliope" checked>Calliope mini kennenlernen</label>
       </fieldset>
       <fieldset><legend><img src="../assets/01b8c61a7c386448.svg" alt="">Dauer</legend><p class="filter-help serif">Verfügbare Unterrichtszeit</p>

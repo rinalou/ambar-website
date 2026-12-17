@@ -78,16 +78,16 @@
 
 /* Latest Figma: full-width Edu-App bar and centred introduction/filters. */
 .kiosk-page{padding-top:0}
-.kiosk-brandbar{height:80px;background:var(--green);margin-inline:calc(-1 * clamp(24px,3.03vw,83px));margin-bottom:58px}
-.kiosk-brandbar a{display:block;width:167px;height:80px;overflow:hidden}
-.kiosk-brandbar img{display:block;width:167px;height:auto;max-width:none}
+
+
+
 .kiosk-intro{margin-inline:auto;margin-bottom:62px}
 .kiosk-intro h1 span{border-width:3px}
 .filters{margin-inline:auto}
 .duration-value{text-align:center;font-size:28px;font-weight:400}
 .duration-limits{font-weight:700;color:var(--green)}
-@media(max-width:1150px){.kiosk-brandbar{margin-bottom:48px}}
-@media(max-width:650px){.kiosk-brandbar{margin-inline:-20px;height:70px;margin-bottom:35px}.kiosk-brandbar a{width:146px;height:70px}.kiosk-brandbar img{width:146px}.kiosk-intro{margin-bottom:40px}.duration-value{text-align:left}}
+@media(max-width:1150px){}
+@media(max-width:650px){.kiosk-intro{margin-bottom:40px}.duration-value{text-align:left}}
 
 /* Missing equipment keeps a path discoverable, following the pink Figma state. */
 .path-card{--card-color:var(--green);background:var(--card-color)}
@@ -106,3 +106,11 @@
 .missing-equipment{display:inline-block;border:1px solid currentColor;border-radius:100px;padding:0 .28em;line-height:1.35;white-space:nowrap}
 .buy-button{text-transform:none;font-weight:500}
 .missing-hardware .card-actions .start-button{background:transparent;color:white;border:1px solid white}
+
+/* Figma update: no navigation, new heading and expanded equipment filters. */
+.kiosk-page{padding-top:clamp(40px,6.5vw,144px)}
+.kiosk-kicker{font-size:22px;line-height:1.2;font-weight:500;text-align:center;text-transform:uppercase;color:var(--green);margin-bottom:16px}
+.kiosk-intro,.filters{max-width:1234px}
+.kiosk-intro h1{font-size:clamp(32px,3.9vw,56px)}
+.buy-button[href]{cursor:pointer}
+@media(max-width:650px){.kiosk-page{padding-top:40px}.kiosk-kicker{font-size:18px;margin-bottom:14px}.kiosk-intro h1{font-size:34px}}
