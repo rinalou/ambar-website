@@ -9,20 +9,22 @@
 </head>
 <body class="kiosk-page">
   <a class="skip-link" href="#filters">Zu den Filtern</a>
+  <header class="kiosk-brandbar"><a href="../" target="_blank" rel="noopener noreferrer" aria-label="Zur Ambar-Startseite (neuer Tab)"><img src="../assets/2dd4dc2238131ce7.png" alt="Ambar Edu App" width="1285" height="617"></a></header>
   <main>
     <header class="kiosk-intro">
       <h1>Einsteigen mit <span>fertigen Lernpfaden</span></h1>
-      <p class="serif">Mit unserem Lernpfad-Kiosk findest du als Lehrperson den passenden Lernpfad für deine Klasse. Wähle dafür einfach die zutreffenden Filter aus.</p>
+      <p class="serif">Mit dem Lernpfad-Kiosk findest du als Lehrperson den passenden Lernpfad für deine Klasse. Wähle oder deaktiviere dafür einfach die entsprechenden Filter.</p>
     </header>
     <form id="filters" class="filters" aria-label="Lernpfade filtern">
       <fieldset class="level-filter"><legend><img src="../assets/05584734b3bd0fdd.svg" alt="">Level</legend><p class="filter-help serif">Stufe der Klasse</p>
-        <label><input type="checkbox" name="level" checked value="p3">3. Primarstufe</label>
-        <label><input type="checkbox" name="level" checked value="p4">4. Primarstufe</label>
-        <label><input type="checkbox" name="level" checked value="p5">5. Primarstufe</label>
-        <label><input type="checkbox" name="level" checked value="p6">6. Primarstufe</label>
-        <label><input type="checkbox" name="level" checked value="1">1. Sekundarstufe</label>
-        <label><input type="checkbox" name="level" checked value="2">2. Sekundarstufe</label>
-        <label><input type="checkbox" name="level" checked value="3">3. Sekundarstufe</label>
+        <label><input type="radio" name="level" value="all" checked>Alle</label>
+        <label><input type="radio" name="level" value="p3">3. Primarstufe</label>
+        <label><input type="radio" name="level" value="p4">4. Primarstufe</label>
+        <label><input type="radio" name="level" value="p5">5. Primarstufe</label>
+        <label><input type="radio" name="level" value="p6">6. Primarstufe</label>
+        <label><input type="radio" name="level" value="1">1. Sekundarstufe</label>
+        <label><input type="radio" name="level" value="2">2. Sekundarstufe</label>
+        <label><input type="radio" name="level" value="3">3. Sekundarstufe</label>
       </fieldset>
       <fieldset><legend><img src="../assets/8514921cd80a744d.svg" alt="">Hardware</legend><p class="filter-help serif">Pro Schüler:in vorhanden</p>
         <label><input type="checkbox" name="hardware" value="calliope" checked>Calliope mini inkl. USB-Kabel</label>

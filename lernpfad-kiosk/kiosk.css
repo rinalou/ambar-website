@@ -75,3 +75,16 @@
 .dialog-note:empty{display:none}
 @media(max-width:1150px){.kiosk-page{padding-top:65px}.kiosk-intro{margin-bottom:60px}.filters{gap:28px;margin-bottom:60px}}
 @media(max-width:650px){.kiosk-page{padding-top:40px;padding-bottom:40px}.kiosk-intro h1{font-size:36px;text-align:center}.kiosk-intro>.serif{font-size:23px;margin-top:25px}.kiosk-intro{margin-bottom:45px}.filters{margin-bottom:45px}.selection-actions{justify-content:flex-start}}
+
+/* Latest Figma: full-width Edu-App bar and centred introduction/filters. */
+.kiosk-page{padding-top:0}
+.kiosk-brandbar{height:80px;background:var(--green);margin-inline:calc(-1 * clamp(24px,3.03vw,83px));margin-bottom:58px}
+.kiosk-brandbar a{display:block;width:167px;height:80px;overflow:hidden}
+.kiosk-brandbar img{display:block;width:167px;height:auto;max-width:none}
+.kiosk-intro{margin-inline:auto;margin-bottom:62px}
+.kiosk-intro h1 span{border-width:3px}
+.filters{margin-inline:auto}
+.duration-value{text-align:center;font-size:28px;font-weight:400}
+.duration-limits{font-weight:700;color:var(--green)}
+@media(max-width:1150px){.kiosk-brandbar{margin-bottom:48px}}
+@media(max-width:650px){.kiosk-brandbar{margin-inline:-20px;height:70px;margin-bottom:35px}.kiosk-brandbar a{width:146px;height:70px}.kiosk-brandbar img{width:146px}.kiosk-intro{margin-bottom:40px}.duration-value{text-align:left}}

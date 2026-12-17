@@ -5,9 +5,14 @@ export const paths = [
   {id:'bandprobe',detail:"Einführung in das gemeinsame Musizieren mit digitalen Instrumenten.\n\nSchüler:innen setzen sich mit den unterschiedlichen Funktionen von Perkussion, Bass und Lead innerhalb einer Band auseinander und erkunden vorprogrammierte Soundbox-Patches und Calliope minis. In Dreiergruppen gründen sie eigene Bands, experimentieren mit Klängen und musikalischem Zusammenspiel und erarbeiten eine gemeinsame Performance.",url:'https://edutools.ch/lernpfad/?id=bandprobe',title:'Bandprobe',description:'Einführung in das gemeinsame Musizieren mit digitalen Instrumenten.',level:2,lessons:10,goals:['soundbox','calliope'],goalLabel:'Soundbox kennenlernen',hardware:['notebook','calliope'],hardwareLabel:'Notebook, WLAN, Calliope mini, Kopfhörer'},
   {id:'abc-notation',title:'ABC-Notation',description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',level:2,lessons:10,goals:['soundbox','programming'],goalLabel:'Soundbox kennenlernen',hardware:['notebook'],hardwareLabel:'Notebook, WLAN, Kopfhörer',sample:true},
   {id:'bildvertonung',title:'Bildvertonung',description:'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',level:2,lessons:10,goals:['soundbox'],goalLabel:'Soundbox kennenlernen',hardware:['notebook'],hardwareLabel:'Notebook, WLAN, Kopfhörer',sample:true},
-  {id:'calliope-mini-z3',title:'Calliope mini im Z3',description:'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',level:3,lessons:10,goals:['calliope','programming','makecode'],goalLabel:'Calliope Mini kennenlernen',hardware:['notebook','calliope'],hardwareLabel:'Notebook, WLAN, Calliope mini, USB-Kabel',sample:true}
+  {id:'calliope-mini-z3',title:'Calliope mini im Z3',description:'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',level:3,lessons:10,goals:['soundbox'],goalLabel:'Soundbox kennenlernen',hardware:['notebook'],hardwareLabel:'Notebook, WLAN, Kopfhörer',sample:true},
+  {id:'projektwoche-schule-kultur',url:'https://edutools.ch/lernpfad/?id=ambarstart',linkLabel:'Zum Angebot',title:'Projektwoche Schule + Kultur',description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',levels:[1,2,3],levelLabel:'1. bis 3. Sek',lessons:30,goals:[],goalFilterPending:true,goalLabel:'Lorem Ipsum',hardware:[],hardwareLabel:'Wird zur Verfügung gestellt',sample:true}
+
 ];
 
-export function filterPaths(items, {hardware,goals,levels,maxLessons=Infinity}) {
-  return items.filter(path => path.hardware.every(item => hardware.includes(item)) && path.goals.some(goal => goals.includes(goal)) && levels.includes(String(path.level)) && path.lessons <= maxLessons);
+// The new offer has a placeholder goal in Figma. Include it only when
+// all goals are selected, rather than claiming a specific learning outcome.
+const availableGoals=['soundbox','programming','makecode','sensors','calliope'];
+export function filterPaths(items, {hardware,goals,level='all',maxLessons=Infinity}) {
+  return items.filter(path => path.hardware.every(item => hardware.includes(item)) && (path.goalFilterPending ? availableGoals.every(goal=>goals.includes(goal)) : path.goals.some(goal=>goals.includes(goal))) && (level==='all' || (path.levels||[path.level]).includes(Number(level))) && path.lessons <= maxLessons);
 }
