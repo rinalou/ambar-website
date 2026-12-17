@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>Lernpfad-Kiosk · Ambar</title>
+  <link rel="icon" href="../assets/221efa0fcba4b4de.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="kiosk.css">
+  <script type="module" src="kiosk.js"></script>
+</head>
+<body class="kiosk-page">
+  <a class="skip-link" href="#filters">Zu den Filtern</a>
+  <main>
+    <header class="kiosk-intro">
+      <p class="prototype-label">Ambar · Lernpfad-Kiosk · Prototyp</p>
+      <h1>Einsteigen mit <span>fertigen Lernpfaden</span></h1>
+      <p class="serif">Mit unserem Lernpfad-Kiosk finden Lehrpersonen den passenden Lernpfad für ihre Klasse. Wähle passende Filter, um in der Ergebnisliste Lernpfade zu finden, welche zu deiner Klasse passen.</p>
+    </header>
+    <form id="filters" class="filters" aria-label="Lernpfade filtern">
+      <fieldset><legend>Hardware</legend><p class="filter-help serif">Pro Schüler:in vorhanden</p>
+        <label><input type="checkbox" name="hardware" value="calliope" checked>Calliope Mini + USB-Kabel</label>
+        <label><input type="checkbox" name="hardware" value="notebook" checked>Notebook + WLAN</label>
+        <label><input type="checkbox" name="hardware" value="codebox" checked>Codebox</label>
+        <label><input type="checkbox" name="hardware" value="craft" checked>Bastelutensilien</label>
+      </fieldset>
+      <fieldset><legend>Lernziel</legend><p class="filter-help serif">Worin besteht das Lernziel?</p>
+        <label><input type="checkbox" name="goal" value="soundbox" checked>Soundbox kennenlernen</label>
+        <label><input type="checkbox" name="goal" value="programming" checked>Einführung Programmierung</label>
+        <label><input type="checkbox" name="goal" value="makecode" checked>MakeCode kennenlernen</label>
+        <label><input type="checkbox" name="goal" value="sensors" checked>Sensoren und Aktoren kennenlernen</label>
+        <label><input type="checkbox" name="goal" value="calliope" checked>Calliope Mini kennenlernen</label>
+      </fieldset>
+      <fieldset><legend>Umfang</legend><p class="filter-help serif">Verfügbare Unterrichtszeit</p>
+        <label class="select-label" for="duration">Maximaler Umfang</label>
+        <select id="duration" name="duration"><option value="all">Beliebig</option value="lessons">Lektionen wählen</option><option value="4">Halbtag (bis 4 Lektionen)</option><option value="30">Projektwoche (bis 30 Lektionen)</option></select>
+        <div id="lesson-control" hidden><label class="select-label" for="lessons">Anzahl Lektionen</label><input id="lessons" name="lessons" type="number" min="1" max="30" value="3"></div>
+      </fieldset>
+      <fieldset><legend>Level</legend><p class="filter-help serif">Schulstufe der Klasse</p>
+        <label class="select-label" for="level">Passend für</label>
+        <select id="level" name="level"><option value="all">Alle Schulstufen</option><option value="1">1. Sek</option><option value="2">2. Sek</option><option value="3">3. Sek</option></select>
+      </fieldset>
+      <div class="filter-footer"><p>Hardware: Alle benötigten Geräte müssen vorhanden sein. Bei mehreren Lernzielen genügt eine Übereinstimmung.</p><button type="reset" class="reset-button">Filter zurücksetzen</button></div>
+    </form>
+    <section aria-labelledby="results-heading" class="results-section">
+      <div class="results-heading"><h2 id="results-heading">Passende Lernpfade</h2><p id="result-count" role="status" aria-live="polite" aria-atomic="true"></p></div>
+      <p class="sample-note">Diskussionsstand: Inhalte und Voraussetzungen dienen zur Erprobung der Filter und werden mit dem Edu-Team abgestimmt.</p>
+      <div id="results" class="path-grid"></div>
+      <div id="empty" class="empty-state" hidden><h3>Kein Lernpfad passt zu dieser Auswahl.</h3><p>Versuche mehr Unterrichtszeit, andere Lernziele oder eine andere Schulstufe.</p><button type="button" id="empty-reset" class="reset-button">Alle Lernpfade anzeigen</button></div>
+      <noscript>Bitte aktiviere JavaScript, um die Lernpfade und Filter zu nutzen.</noscript>
+    </section>
+  </main>
+  <dialog id="path-dialog" aria-labelledby="dialog-title"><div class="dialog-content"><button id="close-dialog" class="close-dialog" aria-label="Detailansicht schliessen">Schliessen ×</button><p class="eyebrow">Lernpfad · Vorschau</p><h2 id="dialog-title"></h2><p id="dialog-description" class="serif"></p><div id="dialog-specs"></div><p class="dialog-note">Diese Detailansicht ist ein Prototyp für die gemeinsame Besprechung. Ein direkter Link zu diesem Lernpfad ist noch nicht hinterlegt.</p><a class="start-button" href="https://www.edutools.ch/lernpfad/" target="_blank" rel="noopener noreferrer">Edu-App öffnen ↗</a></div></dialog>
+</body>
+</html>

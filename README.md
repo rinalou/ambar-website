@@ -37,6 +37,10 @@ Für jede Durchsicht durch den Assistenten **`?review=1`** an die Adresse anhän
 
 ## Hosting
 
+## Lernpfad-Kiosk (Prototyp, 17. Dezember 2026)
+
+Eigene Unterseite: `https://beta.ambar.ch/lernpfad-kiosk/`. Implementierung in `lernpfad-kiosk/`, ohne Abhängigkeiten. Sechs Lernpfade aus dem ausdrücklich als fotofrei freigegebenen Figma-Frame 4601:485. Keine anderen Bereiche der Originaldatei gelesen. Filter prüfen verfügbare Hardware (alle Anforderungen), Lernziele (mindestens eines; keine Auswahl bedeutet beliebig), maximalen Zeitumfang und Schulstufe. Reset zeigt wieder alle sechs Karten. «Starten» öffnet eine Vorschau mit Link zur allgemeinen Edu-App, keinen erfundenen Preset-Link. Beispieltexte und vorläufige Voraussetzungen sind als Diskussionsstand gekennzeichnet. Die Unterseite enthält keine Fotos und lädt keine privaten Ressourcen. Die Landingpage bleibt unverändert. Main bleibt gesondert freigabepflichtig.
+
 Statisches HTML/CSS/JavaScript, lokale Schriften und Bildressourcen. Netlify verwendet `netlify.toml`, keinen Build-Befehl und das Veröffentlichungsverzeichnis `.`. `.netlify` und lokale Zugangsdaten werden nicht versioniert.
 
 DNS liegt weiterhin bei Hostpoint. ambar.ch und beta.ambar.ch wurden am 16. Dezember 2026 mit gültigen TLS-Zertifikaten und HTTP 200 geprüft; www.ambar.ch leitet sicher zu ambar.ch weiter. Das Medienprojekt ist separat und hat keine Git-Verbindung. Details und Zertifikatsstatus stehen in NETLIFY.md. main wird weiterhin nur nach gesonderter Release-Freigabe aktualisiert.
