@@ -5,3 +5,22 @@
 @media(min-width:2200px){.path-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.kiosk-intro{margin-bottom:165px}.filters{margin-bottom:75px}}
 @media(max-width:1150px){.filters{grid-template-columns:1fr 1fr}.path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.path-card{min-height:680px}.kiosk-intro{margin-bottom:60px}}
 @media(max-width:650px){.kiosk-page{padding:28px 20px 40px}.kiosk-intro h1{text-align:left;font-size:36px}.kiosk-intro>.serif{text-align:left;font-size:23px;margin-top:25px}.filters{grid-template-columns:1fr;gap:28px}.filters legend{font-size:22px}.filter-help{margin:8px 0 16px}.filters label:has(input[type=checkbox]){font-size:17px}.filter-footer{flex-direction:column;align-items:flex-start}.path-grid{grid-template-columns:1fr}.path-card{min-height:650px;padding:26px}.path-card h3{font-size:36px}.results-heading{align-items:flex-start;flex-direction:column;gap:8px}.empty-state{padding:30px 20px}.dialog-content{padding:24px}}
+
+/* Compact cards retain the proportions of the 411 × 712 Figma component. */
+.path-grid{grid-template-columns:repeat(auto-fill,minmax(280px,330px));justify-content:start}
+.path-card{min-height:572px;padding:24px 16px 24px 24px}
+.path-card .eyebrow{font-size:15px}
+.path-card h3{font-size:32px}
+.path-description{font-size:18px;margin-bottom:24px}
+.path-card .spec{min-height:39px;gap:7px}
+.path-card .spec-icon{width:39px;height:39px}
+.path-card .spec-icon img{transform:scale(.8125)}
+.path-card .spec-label{font-size:12px}
+.path-card .spec-value{font-size:16px}
+.path-card .path-specs{gap:8px}
+.path-card .start-button{font-size:14px;min-height:34px;margin-top:12px;padding:8px 12px}
+.linked-path{transition:box-shadow .18s ease}
+.linked-path:hover{box-shadow:0 6px 20px #007f5026}
+.linked-path:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+@media(max-width:650px){.path-grid{grid-template-columns:minmax(0,330px)}.path-card{min-width:0}}
+@media(prefers-reduced-motion:reduce){.linked-path{transition:none}}

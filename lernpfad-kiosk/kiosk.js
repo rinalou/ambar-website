@@ -17,7 +17,12 @@ function render(){
   const matches=filterPaths(paths,{hardware:data.getAll('hardware'),goals:data.getAll('goal'),level:data.get('level'),maxLessons});
   document.querySelector('#result-count').textContent=`${matches.length} von ${paths.length} Lernpfaden`;
   document.querySelector('#empty').hidden=matches.length!==0;
-  results.innerHTML=matches.map(path=>`<article class="path-card"><p class="eyebrow">Lernpfad</p><h3>${path.title}</h3><p class="path-description serif">${path.description}</p>${specs(path)}<button type="button" class="start-button" data-path="${path.id}" aria-label="${path.title}: Detailansicht öffnen">Starten<span class="arrow"><img src="../assets/43233a6638670ce8.svg" alt=""></span></button>${path.sample?'<p class="sample-tag">Beispielinhalt · zur Besprechung</p>':''}</article>`).join('');
+  results.innerHTML=matches.map(path=>{
+    const arrow='<span class="arrow"><img src="../assets/43233a6638670ce8.svg" alt=""></span>';
+    const action=path.url?`<span class="start-button">Starten${arrow}</span>`:`<button type="button" class="start-button" data-path="${path.id}" aria-label="${path.title}: Detailansicht öffnen">Starten${arrow}</button>`;
+    const content=`<p class="eyebrow">Lernpfad</p><h3>${path.title}</h3><p class="path-description serif">${path.description}</p>${specs(path)}${action}${path.sample?'<p class="sample-tag">Beispielinhalt · zur Besprechung</p>':''}`;
+    return path.url?`<a class="path-card linked-path" href="${path.url}" target="_blank" rel="noopener noreferrer" aria-label="${path.title} in der Edu-App öffnen (neuer Tab)">${content}</a>`:`<article class="path-card">${content}</article>`;
+  }).join('');
 }
 form.addEventListener('input',render);
 form.addEventListener('change',render);
