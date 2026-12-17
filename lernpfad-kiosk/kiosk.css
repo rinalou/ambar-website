@@ -113,4 +113,5 @@
 .kiosk-intro,.filters{max-width:1234px}
 .kiosk-intro h1{font-size:clamp(32px,3.9vw,56px)}
 .buy-button[href]{cursor:pointer}
+.duration-limits{font-size:28px}
 @media(max-width:650px){.kiosk-page{padding-top:40px}.kiosk-kicker{font-size:18px;margin-bottom:14px}.kiosk-intro h1{font-size:34px}}
