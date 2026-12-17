@@ -6,13 +6,18 @@ export const paths = [
   {id:'abc-notation',title:'ABC-Notation',description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',level:2,lessons:10,goals:['soundbox','programming'],goalLabel:'Soundbox kennenlernen',hardware:['notebook'],hardwareLabel:'Notebook, WLAN, Kopfhörer',sample:true},
   {id:'bildvertonung',title:'Bildvertonung',description:'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',level:2,lessons:10,goals:['soundbox'],goalLabel:'Soundbox kennenlernen',hardware:['notebook'],hardwareLabel:'Notebook, WLAN, Kopfhörer',sample:true},
   {id:'calliope-mini-z3',title:'Calliope mini im Z3',description:'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',level:3,lessons:10,goals:['soundbox'],goalLabel:'Soundbox kennenlernen',hardware:['notebook'],hardwareLabel:'Notebook, WLAN, Kopfhörer',sample:true},
-  {id:'projektwoche-schule-kultur',url:'https://edutools.ch/lernpfad/?id=ambarstart',linkLabel:'Zum Angebot',title:'Projektwoche Schule + Kultur',description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',levels:[1,2,3],levelLabel:'1. bis 3. Sek',lessons:30,goals:[],goalFilterPending:true,goalLabel:'Lorem Ipsum',hardware:[],hardwareLabel:'Wird zur Verfügung gestellt',sample:true}
+  {id:'projektwoche-schule-kultur',url:'https://www.schuleundkultur.zh.ch/',typeLabel:'Angebot',linkLabel:'Zum Angebot',title:'Projektwoche Schule + Kultur',description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',levels:[1,2,3],levelLabel:'1. bis 3. Sek',lessons:30,goals:[],goalFilterPending:true,goalLabel:'Lorem Ipsum',hardware:[],hardwareLabel:'Wird zur Verfügung gestellt',sample:true}
 
 ];
 
 // The new offer has a placeholder goal in Figma. Include it only when
 // all goals are selected, rather than claiming a specific learning outcome.
 const availableGoals=['soundbox','programming','makecode','sensors','calliope'];
-export function filterPaths(items, {hardware,goals,level='all',maxLessons=Infinity}) {
-  return items.filter(path => path.hardware.every(item => hardware.includes(item)) && (path.goalFilterPending ? availableGoals.every(goal=>goals.includes(goal)) : path.goals.some(goal=>goals.includes(goal))) && (level==='all' || (path.levels||[path.level]).includes(Number(level))) && path.lessons <= maxLessons);
+export function filterPaths(items, {goals,level='all',maxLessons=Infinity}) {
+  return items.filter(path => (path.goalFilterPending ? availableGoals.every(goal=>goals.includes(goal)) : path.goals.some(goal=>goals.includes(goal))) && (level==='all' || (path.levels||[path.level]).includes(Number(level))) && path.lessons <= maxLessons);
+}
+
+export const hardwareNames={notebook:'Notebook + WLAN',calliope:'Calliope mini inkl. USB-Kabel',sensors:'Sensoren',actuators:'Aktoren',craft:'Bastelutensilien'};
+export function getMissingHardware(path, available) {
+  return path.hardware.filter(item=>!available.includes(item));
 }

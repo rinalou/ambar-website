@@ -88,3 +88,17 @@
 .duration-limits{font-weight:700;color:var(--green)}
 @media(max-width:1150px){.kiosk-brandbar{margin-bottom:48px}}
 @media(max-width:650px){.kiosk-brandbar{margin-inline:-20px;height:70px;margin-bottom:35px}.kiosk-brandbar a{width:146px;height:70px}.kiosk-brandbar img{width:146px}.kiosk-intro{margin-bottom:40px}.duration-value{text-align:left}}
+
+/* Missing equipment keeps a path discoverable, following the pink Figma state. */
+.path-card{--card-color:var(--green);background:var(--card-color)}
+.path-card.missing-hardware{--card-color:#ff7bac}
+.path-card .card-actions .start-button{color:var(--card-color)}
+.buy-button{display:inline-flex;gap:10px;align-items:center;justify-content:center;align-self:flex-start;background:white;color:var(--card-color);font-size:16px;font-weight:500;text-transform:uppercase;border-radius:100px;min-height:40px;padding:9px 14px;margin:12px 0 0 39px;opacity:1;cursor:default}
+.buy-button .arrow{display:flex;transform:rotate(-45deg)}
+.buy-button .arrow img{width:auto;height:auto;max-width:none;transform:scale(.8)}
+.kiosk-intro .selection-actions{display:flex;justify-content:center;margin:24px auto 0}
+.kiosk-intro{margin-bottom:38px}
+.filters{margin-bottom:24px}
+.filters label:has(input[name=level]){margin:10px 0}
+@media(max-width:1150px){.kiosk-intro{margin-bottom:34px}.filters{margin-bottom:24px}}
+@media(max-width:650px){.kiosk-intro .selection-actions{justify-content:center}.kiosk-intro{margin-bottom:32px}.filters{margin-bottom:20px}}

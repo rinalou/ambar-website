@@ -14,6 +14,7 @@
     <header class="kiosk-intro">
       <h1>Einsteigen mit <span>fertigen Lernpfaden</span></h1>
       <p class="serif">Mit dem Lernpfad-Kiosk findest du als Lehrperson den passenden Lernpfad für deine Klasse. Wähle oder deaktiviere dafür einfach die entsprechenden Filter.</p>
+      <div class="selection-actions"><button type="button" id="toggle-all" class="selection-button">Alle deaktivieren</button></div>
     </header>
     <form id="filters" class="filters" aria-label="Lernpfade filtern">
       <fieldset class="level-filter"><legend><img src="../assets/05584734b3bd0fdd.svg" alt="">Level</legend><p class="filter-help serif">Stufe der Klasse</p>
@@ -26,7 +27,7 @@
         <label><input type="radio" name="level" value="2">2. Sekundarstufe</label>
         <label><input type="radio" name="level" value="3">3. Sekundarstufe</label>
       </fieldset>
-      <fieldset><legend><img src="../assets/8514921cd80a744d.svg" alt="">Hardware</legend><p class="filter-help serif">Pro Schüler:in vorhanden</p>
+      <fieldset><legend><img src="../assets/8514921cd80a744d.svg" alt="">Ausstattung</legend><p class="filter-help serif">Pro Schüler:in vorhanden</p>
         <label><input type="checkbox" name="hardware" value="calliope" checked>Calliope mini inkl. USB-Kabel</label>
         <label><input type="checkbox" name="hardware" value="notebook" checked>Notebook + WLAN</label>
         <label><input type="checkbox" name="hardware" value="sensors" checked>Sensoren</label>
@@ -45,7 +46,6 @@
         <input id="duration" class="duration-slider" name="duration" type="range" min="3" max="30" step="1" value="30" aria-label="Maximal verfügbare Unterrichtszeit" aria-valuetext="Bis zu 30 Lektionen">
         <div class="duration-limits" aria-hidden="true"><span>3 Lektionen</span><span>30 Lektionen</span></div>
       </fieldset>
-      <div class="selection-actions"><button type="button" id="toggle-all" class="selection-button">Alle deaktivieren</button></div>
     </form>
     <section aria-label="Lernpfade" class="results-section">
       <p id="result-count" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
