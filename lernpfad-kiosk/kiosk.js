@@ -20,10 +20,10 @@ function render(){
   const selections=[...form.querySelectorAll('input[type="checkbox"]')];
   const allSelected=selections.every(input=>input.checked);
   document.querySelector('#toggle-all').textContent=allSelected?'Alle deaktivieren':'Alle auswählen';
-  const maxLessons=Math.min(30,Math.max(3,Number(duration.value)||3));
+  const maxLessons=Math.min(30,Math.max(2,Number(duration.value)||2));
   document.querySelector('#duration-value').value=String(maxLessons);
   duration.setAttribute('aria-valuetext',`Bis zu ${maxLessons} Lektionen`);
-  duration.style.setProperty('--range-progress',`${(maxLessons-3)/27*100}%`);
+  duration.style.setProperty('--range-progress',`${(maxLessons-2)/28*100}%`);
   const matches=filterPaths(paths,{hardware:data.getAll('hardware'),goals:data.getAll('goal'),level:data.get('level')||'all',maxLessons});
   const availableHardware=data.getAll('hardware');
   const missingById=new Map(matches.map(path=>[path.id,getMissingHardware(path,availableHardware)]));
