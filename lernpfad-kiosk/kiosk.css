@@ -102,3 +102,7 @@
 .filters label:has(input[name=level]){margin:10px 0}
 @media(max-width:1150px){.kiosk-intro{margin-bottom:34px}.filters{margin-bottom:24px}}
 @media(max-width:650px){.kiosk-intro .selection-actions{justify-content:center}.kiosk-intro{margin-bottom:32px}.filters{margin-bottom:20px}}
+
+.missing-equipment{display:inline-block;border:1px solid currentColor;border-radius:100px;padding:0 .28em;line-height:1.35;white-space:nowrap}
+.buy-button{text-transform:none;font-weight:500}
+.missing-hardware .card-actions .start-button{background:transparent;color:white;border:1px solid white}

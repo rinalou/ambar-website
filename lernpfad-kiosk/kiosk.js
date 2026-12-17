@@ -7,9 +7,13 @@ const dialog=document.querySelector('#path-dialog');
 let opener;
 const updateResults=createResultsTransition(document.querySelector('#results-surface'),window.matchMedia('(prefers-reduced-motion: reduce)'));
 const icons=['4bd29f69e80455e8.svg','cf1d1af2cbe8e76b.svg','040e8d867d90f038.svg','66822ef035154d5d.svg'];
-function specs(path){
+const equipmentKeys={Notebook:'notebook',WLAN:'notebook','Calliope mini':'calliope',Sensoren:'sensors',Aktoren:'actuators',Sensor:'sensors',Aktor:'actuators',Bastelmaterial:'craft',Bastelutensilien:'craft'};
+function equipmentMarkup(text,missing){
+  return text.split(', ').map(item=>missing.includes(equipmentKeys[item])?`<span class="missing-equipment">${item}</span>`:item).join(', ');
+}
+function specs(path,missing=[]){
   const values=[['Level',path.levelLabel||`${path.level}. Sek`],['Dauer',`${path.lessons} Lektionen`],['Lernziel',path.goalLabel],['Ausstattung',path.hardwareLabel]];
-  return `<div class="path-specs">${values.map(([label,value],i)=>`<div class="spec"><span class="spec-icon"><img src="../assets/${icons[i]}" alt=""></span><div><span class="spec-label">${label}</span><span class="spec-value">${value}</span></div></div>`).join('')}</div>`;
+  return `<div class="path-specs">${values.map(([label,value],i)=>`<div class="spec"><span class="spec-icon"><img src="../assets/${icons[i]}" alt=""></span><div><span class="spec-label">${label}</span><span class="spec-value">${i===3?equipmentMarkup(value,missing):value}</span></div></div>`).join('')}</div>`;
 }
 function render(){
   const data=new FormData(form);
@@ -29,11 +33,11 @@ function render(){
     results.innerHTML=matches.map(path=>{
     const missing=missingById.get(path.id);
     const missingLabel=missing.map(item=>hardwareNames[item]).join(', ');
-    const buy=missing.length?`<button class="buy-button" type="button" disabled title="Kauflink folgt. Fehlende Ausstattung: ${missingLabel}" aria-label="Kaufen – Link folgt. Fehlende Ausstattung: ${missingLabel}">Kaufen<span class="arrow"><img src="../assets/0841f272bb9f77b2.svg" alt=""></span></button>`:'';
+    const buy=missing.length?`<button class="buy-button" type="button" disabled title="Kauflink folgt. Fehlende Ausstattung: ${missingLabel}" aria-label="${missing.length} ${missing.length===1?'Produkt':'Produkte'} kaufen – Link folgt. Fehlende Ausstattung: ${missingLabel}">${missing.length} ${missing.length===1?'Produkt':'Produkte'} kaufen<span class="arrow"><img src="../assets/0841f272bb9f77b2.svg" alt=""></span></button>`:'';
     const arrow='<span class="arrow"><img src="../assets/5ead2ababcfa822e.svg" alt=""></span>';
     const linkLabel=path.linkLabel||'Zum Lernpfad';
     const open=path.url?`<a class="open-path-button" href="${path.url}" target="_blank" rel="noopener noreferrer" aria-label="${path.title}: ${linkLabel} (neuer Tab)">${linkLabel}${arrow}</a>`:'<span class="open-path-button is-unavailable" aria-disabled="true" title="Für diesen Beispiel-Lernpfad ist noch kein Link hinterlegt">Zum Lernpfad</span>';
-    return `<article class="path-card${missing.length?' missing-hardware':''}" data-hardware-state="${missing.length?'missing':'complete'}"><p class="eyebrow">${missing.length?'Lernpfad: Ausstattung fehlt':path.typeLabel||'Lernpfad'}</p><h3>${path.title}</h3><p class="path-description serif">${path.description}</p>${specs(path)}${buy}<div class="card-actions"><button type="button" class="start-button" data-path="${path.id}" aria-label="${path.title}: Details öffnen">Details</button>${open}</div></article>`;
+    return `<article class="path-card${missing.length?' missing-hardware':''}" data-hardware-state="${missing.length?'missing':'complete'}"><p class="eyebrow">${missing.length?'Lernpfad: Ausstattung fehlt':path.typeLabel||'Lernpfad'}</p><h3>${path.title}</h3><p class="path-description serif">${path.description}</p>${specs(path,missing)}${buy}<div class="card-actions"><button type="button" class="start-button" data-path="${path.id}" aria-label="${path.title}: Details öffnen">Details</button>${open}</div></article>`;
   }).join('');
   });
 }
@@ -53,12 +57,12 @@ results.addEventListener('click',event=>{
   opener=button;
   document.querySelector('#dialog-title').textContent=path.title;
   document.querySelector('#dialog-description').textContent=path.detail||path.description;
-  document.querySelector('#dialog-specs').innerHTML=specs(path);
+  const missing=getMissingHardware(path,new FormData(form).getAll('hardware'));
+  document.querySelector('#dialog-specs').innerHTML=specs(path,missing);
   const open=document.querySelector('#dialog-open');
   open.hidden=!path.url;
   open.textContent=`${path.linkLabel||'Zum Lernpfad'} ↗`;
   if(path.url)open.href=path.url;else open.removeAttribute('href');
-  const missing=getMissingHardware(path,new FormData(form).getAll('hardware'));
   const notes=[];
   if(missing.length)notes.push(`Fehlende Ausstattung: ${missing.map(item=>hardwareNames[item]).join(', ')}. Der Kauflink folgt.`);
   if(!path.url)notes.push('Für diesen Lernpfad ist noch kein Link hinterlegt.');
