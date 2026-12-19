@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>Lernpfad-Kiosk · Ambar</title>
+  <link rel="icon" href="../assets/221efa0fcba4b4de.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="kiosk.css">
+  <script type="module" src="kiosk.js"></script>
+</head>
+<body class="kiosk-page">
+  <a class="skip-link" href="#filters">Zu den Filtern</a>
+  <main>
+    <header class="kiosk-intro">
+      <p class="kiosk-kicker">Lernpfad-Kiosk</p>
+      <h1>Mit <span>fertigen Lernpfaden</span> einsteigen</h1>
+      <p class="serif">Finde als Lehrperson den passenden Lernpfad für deine Klasse. Wähle oder deaktiviere dafür einfach die entsprechenden Filter.</p>
+      <div class="selection-actions"><button type="button" id="toggle-all" class="selection-button">Alle deaktivieren</button></div>
+    </header>
+    <form id="filters" class="filters" aria-label="Lernpfade filtern">
+      <fieldset class="level-filter"><legend><img src="../assets/05584734b3bd0fdd.svg" alt="">Level</legend><p class="filter-help serif">Stufe der Klasse</p>
+        <label><input type="radio" name="level" value="all" checked>Alle</label>
+        <label><input type="radio" name="level" value="p3">3. Primarstufe</label>
+        <label><input type="radio" name="level" value="p4">4. Primarstufe</label>
+        <label><input type="radio" name="level" value="p5">5. Primarstufe</label>
+        <label><input type="radio" name="level" value="p6">6. Primarstufe</label>
+        <label><input type="radio" name="level" value="1">1. Sekundarstufe</label>
+        <label><input type="radio" name="level" value="2">2. Sekundarstufe</label>
+        <label><input type="radio" name="level" value="3">3. Sekundarstufe</label>
+      </fieldset>
+      <fieldset><legend><img src="../assets/8514921cd80a744d.svg" alt="">Ausstattung</legend><p class="filter-help serif">Pro Schüler:in vorhanden</p>
+        <label><input type="checkbox" name="hardware" value="calliope" checked>Calliope mini inkl. USB-Kabel</label>
+        <label><input type="checkbox" name="hardware" value="notebook" checked>Notebook + WLAN</label>
+        <label><input type="checkbox" name="hardware" value="sensors" checked>Sensor</label>
+        <label><input type="checkbox" name="hardware" value="actuators" checked>Aktor</label>
+        <label><input type="checkbox" name="hardware" value="solenoid" checked>Solenoid</label>
+        <label><input type="checkbox" name="hardware" value="usb-hub" checked>USB-Hub</label>
+        <label><input type="checkbox" name="hardware" value="jack" checked>3.5mm Klinke</label>
+        <label><input type="checkbox" name="hardware" value="craft" checked>Bastelutensilien</label>
+      </fieldset>
+      <fieldset><legend><img src="../assets/9bdfb6a80617be58.svg" alt="">Lernziel</legend><p class="filter-help serif">Worin besteht das Lernziel?</p>
+        <label><input type="checkbox" name="goal" value="soundbox" checked>Soundbox kennenlernen</label>
+        <label><input type="checkbox" name="goal" value="programming" checked>Einführung Programmierung</label>
+        <label><input type="checkbox" name="goal" value="makecode" checked>MakeCode kennenlernen</label>
+        <label><input type="checkbox" name="goal" value="sensors" checked>Sensoren kennenlernen</label>
+        <label><input type="checkbox" name="goal" value="actuators" checked>Aktoren kennenlernen</label>
+        <label><input type="checkbox" name="goal" value="calliope" checked>Calliope mini kennenlernen</label>
+      </fieldset>
+      <fieldset><legend><img src="../assets/01b8c61a7c386448.svg" alt="">Dauer</legend><p class="filter-help serif">Verfügbare Unterrichtszeit</p>
+        <label class="duration-value" for="duration">Bis zu <output id="duration-value" for="duration">30</output> Lektionen</label>
+        <input id="duration" class="duration-slider" name="duration" type="range" min="2" max="30" step="1" value="30" aria-label="Maximal verfügbare Unterrichtszeit" aria-valuetext="Bis zu 30 Lektionen">
+        <div class="duration-limits" aria-hidden="true"><span>2</span><span>30</span></div>
+      </fieldset>
+    </form>
+    <section aria-label="Lernpfade" class="results-section">
+      <p id="result-count" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="results-surface"><div id="results" class="path-grid"></div>
+      <div id="empty" class="empty-state" hidden><h3>Kein Lernpfad passt zu dieser Auswahl.</h3><p>Versuche mehr Unterrichtszeit, andere Lernziele oder eine andere Schulstufe.</p><button type="button" id="empty-reset" class="reset-button">Alle Lernpfade anzeigen</button></div>
+      <noscript>Bitte aktiviere JavaScript, um die Lernpfade und Filter zu nutzen.</noscript></div>
+    </section>
+  </main>
+  <dialog id="path-dialog" aria-labelledby="dialog-title"><div class="dialog-content"><button id="close-dialog" class="close-dialog" aria-label="Detailansicht schliessen">Schliessen ×</button><p class="eyebrow">Lernpfad · Vorschau</p><h2 id="dialog-title"></h2><p id="dialog-description" class="serif"></p><div id="dialog-specs"></div><p class="dialog-note" id="dialog-note"></p><a id="dialog-open" class="start-button" target="_blank" rel="noopener noreferrer" hidden>Zum Lernpfad ↗</a></div></dialog>
+</body>
+</html>

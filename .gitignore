@@ -1,0 +1,11 @@
+.DS_Store
+._*
+Thumbs.db
+.netlify/
+.env
+.env.*
+!.env.example
+
+# Private photographs are supplied and reviewed by the owner locally.
+assets/private/*
+!assets/private/README.md
