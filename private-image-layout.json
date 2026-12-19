@@ -9,7 +9,7 @@
   "stats": {
     "markedLayers": 1,
     "privatePaints": 1,
-    "publicPaints": 28,
+    "publicPaints": 23,
     "missingNames": 0
   },
   "notes": [
@@ -17,7 +17,7 @@
     "Keine Bilddateien, Bild-Hashes oder Original-Bildmasse ausgelesen. Ausschnittmatrizen sind unverändert aus Figma übernommen.",
     "Noch keine Prüfung der Ausschnittübertragung nach HTML/CSS. Zuerst mit Testbildern vergleichen.",
     "Nur diesen bereinigten Frame in eine neue, separate Figma-Datei kopieren. Nicht die Originaldatei weitergeben.",
-    "Dateiendung .jpg durch die Eigentümerin bestätigt. Ausschnitt rechnerisch übertragen; Originalfoto nicht abgerufen. Mobiler Fokus bleibt auf Wunsch bei 60 %."
+    "Dateiendung .jpg bereits bestätigt; Originalfoto nicht abgerufen. Private SVG separat über data-private-object-src eingebunden und in review=1 deaktiviert."
   ],
   "images": [
     {
@@ -100,7 +100,7 @@
         {
           "name": "Group 582",
           "geometry": {
-            "width": 1277,
+            "width": 1276,
             "height": 1322,
             "relativeTransform": [
               [

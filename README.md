@@ -50,3 +50,11 @@ Die neue Projektwoche Schule + Kultur übernimmt 30 Lektionen, 1.–3. Sek und b
 Der globale Auswahl-Button steht zentriert unter dem Lead. Karten stehen näher an den Filtern. Ausstattungsänderungen sind Teil des Animationsschlüssels, damit Grün/Pink auch bei unveränderter Trefferzahl aktualisiert wird. Details nennen die konkret fehlende Ausstattung. Kaufen bei der kinetischen Klanginstallation öffnet https://www.bischoff-ag.ch/cms/de/ in einem neuen Tab; es wird keine Bestellung ausgelöst.
 
 Figma-Stand ohne Navigation: Titel Mit fertigen Lernpfaden einsteigen, Überzeile Lernpfad-Kiosk, neuer Lead. Neue Ausstattungsfilter Solenoid, USB-Hub und 3.5mm Klinke; Lernziele Sensoren/Aktoren getrennt. Die kinetische Installation benötigt keine Sensoren und ist dem Aktoren-Lernziel zugeordnet. Die zuvor nicht verlinkten Beispielkarten übernehmen nun die in Figma hinterlegte Adresse ?id=ambarstart.
+
+## Landingpage-Handover mit animierter SVG
+
+Der bereinigte Übergabe-Frame 4765:20691 wurde gezielt anhand der vom Plugin exportierten Metadaten erkannt: private-001 ist ein Bildplatzhalter. Andere Bereiche der Originaldatei wurden nicht geöffnet. Drei Navigationsbuttons springen zu den Werkzeugen. Aktualisierte öffentliche Grafiken und Bilder stammen aus dieser Übergabe.
+
+Das animierte Soundbox-Keyvisual wird von `https://media.ambar.ch/private/Soundbox_Keyvisual_animiert.svg` eingebunden. Die Eigentümerin stellt die Datei selbst bereit. Sie wurde nicht geöffnet, geprüft, kopiert oder in Git aufgenommen. Ein SVG-Object erhält seine data-Adresse erst ausserhalb von `?review=1`, damit auch skriptbasierte SVG-Exporte animieren können. Die umgebende Verlinkung öffnet weiterhin die Soundbox. Bei fehlender oder vom Medienserver blockierter Datei bleibt der blaue Bereich mit dem Platzhalter sichtbar; die Eigentümerin prüft die Animation selbst.
+
+Deployment erfolgt inzwischen über `.github/workflows/forge.yml`: develop löst ausschliesslich den Forge-Beta-Hook aus, main den Live-Hook. Main bleibt ausdrücklich freigabepflichtig. Die Netlify-Angaben weiter oben sind historisch.

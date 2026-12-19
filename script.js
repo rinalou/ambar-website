@@ -6,6 +6,11 @@ if (!reviewMode) {
     image.addEventListener('error', () => image.classList.remove('is-loaded'));
     image.src = image.dataset.privateSrc;
   });
+  // Object embedding preserves the owner's SVG animation, including script-based exports.
+  // Only assign the resource outside review mode; never fetch it during automated reviews.
+  document.querySelectorAll('object[data-private-object-src]').forEach(visual => {
+    visual.data = visual.dataset.privateObjectSrc;
+  });
 }
 
 // A small scroll offset keeps the hero photograph moving more slowly than its text.
